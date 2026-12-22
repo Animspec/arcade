@@ -2,8 +2,8 @@ import { mountLive } from "./games/live.js";
 import { mount } from "./games/play.js";
 import { cpsPalette } from "./games/cps.js";
 let unmount;
-import { stories, vocab } from "./stories.js?v=3";
-import { cabinet, logo } from "./machines.js?v=3";
+import { stories, vocab } from "./stories.js";
+import { cabinet, logo } from "./machines.js";
 import { CONSOLES, applyPalette } from "./consoles.js";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
@@ -60,16 +60,32 @@ $("#sound").onclick = () => {
 updateAudio(false);
 const title = (tag, text, sub) =>
   `<div class="intro"><span class="pixel">${tag}</span><h1>${text}</h1><p>${sub}</p></div>`;
+const featuredCount = 3;
+let archiveOpen = false;
 function floor() {
-  app.innerHTML = `<section class="floor featured"><h1 class="logo"><i></i>${logo()}<i></i></h1>
+  const archiveStories = stories.slice(featuredCount);
+  app.innerHTML = `<section class="floor featured"><h1 class="logo" aria-label="Arcade floor"><i></i>${logo()}<i></i></h1>
  <p class="tag">Play a game. Watch a story. Remix the source.</p>
- <div class="row">${stories.slice(0, 3).map(cabinet).join("")}</div>
+ <div class="row">${stories.slice(0, featuredCount).map(cabinet).join("")}</div>
  <div class="hint"><kbd>←</kbd><kbd>→</kbd> Select cabinet <span></span><kbd>Enter</kbd> Open cabinet</div>
- <button class="more">5 more cabinets ↓</button></section>
- <section class="archive"><h2>The original five</h2><div class="row">${stories.slice(3).map(cabinet).join("")}</div></section>`;
-  $(".more").onclick = () => {
-    all(".cab")[3].focus({ preventScroll: true });
-    $(".archive").scrollIntoView();
+ <button class="more" aria-controls="archive"></button></section>
+ <section class="archive" id="archive" aria-labelledby="archive-title"><h2 id="archive-title">The original five</h2><div class="row">${archiveStories.map(cabinet).join("")}</div></section>`;
+  const more = $(".more"),
+    archive = $(".archive");
+  function showArchive(open) {
+    archiveOpen = open;
+    archive.hidden = !open;
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open
+      ? "Hide extra cabinets ↑"
+      : archiveStories.length + " more cabinets ↓";
+    if (!open && selected >= featuredCount) selected = 0;
+  }
+  showArchive(archiveOpen);
+  more.onclick = () => {
+    showArchive(!archiveOpen);
+    if (archiveOpen) more.scrollIntoView({ block: "start" });
+    else more.scrollIntoView({ block: "end" });
   };
   if (played.size >= 3)
     app.insertAdjacentHTML(
@@ -108,7 +124,8 @@ function floor() {
     };
   });
   if (recent) {
-    cards[selected].focus();
+    const returning = cards.find((card) => card.hash === recent);
+    returning?.focus();
     recent = null;
   }
 }
@@ -132,6 +149,7 @@ document.addEventListener("keydown", (e) => {
         ? selected
         : (idx + (e.key === "ArrowRight" ? 1 : -1) + cards.length) %
           cards.length;
+    if (selected >= featuredCount && $(".archive").hidden) $(".more").click();
     cards[selected].focus();
   }
   if (e.key === "Enter" && [document.body, app].includes(e.target))
@@ -158,7 +176,7 @@ function playable(f) {
        : `<p>Clear the owl’s curse before Mira runs out of HP. Pick a move or press its number. The owl replies after each move.</p>
  <p><b>1 · Spark</b> removes 4 curse points.<br><b>2 · Guard</b> blocks one hit and charges your next Spark to 8.<br><b>3 · Herb</b> restores up to 8 HP once.</p>`
  }
- <a class="cta" href="#${f.id}">Watch the short & learn →</a> ${download(f)}
+ <a class="cta" href="${f.filmHref}">Watch the short & learn →</a> ${download(f)}
  <p class="credit">Try <a href="#cps-${f.id}">CPS-1 colors in the lab →</a></p></div>
  </div></section>`;
   const board = $(".board");
@@ -184,11 +202,11 @@ function story(f) {
  <details class="frames"><summary>Inspect the drawings</summary>
  <p>Drag the timeline or use the arrow keys. Each drawing fills two video frames.</p>
  <canvas width="240" height="160" aria-label="Selected drawing from the original sprite sheet"></canvas>
- <input type="range" min="0" max="215" value="0" step="1" aria-label="Drawing">
+ <input disabled type="range" min="0" max="215" value="0" step="1" aria-label="Drawing">
  <output></output><button id="inspect">Play from here</button>
  </details></div>
  <div><span class="pixel">${f.genre}</span><h1>${name}</h1><p class="lead">${f.hook}</p>
- ${f.game ? `<a class="cta" href="#play-${f.id}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
+ ${f.game ? `<a class="cta" href="${f.href}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
  <p class="credit">Music · ${music(f)}<br>Excerpt mixed with AnimSpec chip effects.</p></div></div>
  <div class="columns"><article id="transcript"><h2>Story</h2><p>Select a moment to play from there.</p>
  ${f.beats.map(([t, h, p]) => `<button class="beat" data-t="${t}"><time>00:${String(t).padStart(2, "0")}</time><span><b>${h}</b>${p}</span></button>`).join("")}</article>
@@ -206,7 +224,7 @@ function story(f) {
   function scrub() {
     const n = Number(slider.value);
     $(".frames output").textContent =
-      "Drawing " + (n + 1) + " / 216 · " + (n / 12).toFixed(2) + " s";
+      `Drawing ${n + 1} / 216 · Frames ${2 * n + 1}–${2 * n + 2} · ${(n / 12).toFixed(2)} s`;
     if (sheet.naturalWidth)
       $(".frames canvas")
         .getContext("2d")
@@ -226,6 +244,7 @@ function story(f) {
     if (frames.isConnected) scrub();
   };
   frames.ontoggle = () => {
+    slider.disabled = !frames.open;
     if (!frames.open || !frames.isConnected) return;
     v.pause();
     slider.value = Math.min(215, Math.floor(v.currentTime * 12));
@@ -457,7 +476,7 @@ function saveText(text) {
 }
 function guide() {
   app.innerHTML = `<section class="page">${title("Field guide", "From pixels to film", "Choose a lesson, change one detail, then render your own cut.")}
- ${stories.map((f) => `<article class="lesson ${f.id}"><a href="#${f.id}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="#${f.id}">Watch & learn →</a>${f.game ? ` · <a href="#play-${f.id}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a>` : ""}</div>${download(f)}</article>`).join("")}
+ ${stories.map((f) => `<article class="lesson ${f.id}"><a href="${f.filmHref}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="${f.filmHref}">Watch & learn →</a>${f.game ? ` · <a href="${f.href}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a>` : ""}</div>${download(f)}</article>`).join("")}
  <article><h2>Render your remix</h2>
  <p>On macOS or Linux, install <a href="https://nodejs.org/">Node.js 22+</a> with npm and <a href="https://ffmpeg.org/download.html">FFmpeg with ffprobe</a>. Extract one project ZIP and open a terminal in the folder containing package.json.</p><pre>node -v
 ffmpeg -version
@@ -465,7 +484,14 @@ ffprobe -version
 npm ci
 npm start</pre>
  <p>Open <code>output/&lt;story&gt;/story.mp4</code>. Edit the scene’s <code>frame(t)</code> in the matching scene module, then run <code>npm start</code> again. Save a copy first if you want to keep your previous cut.</p>
- <h3>Why 432 frames?</h3><p>The scene draws 12 pictures a second for 18 seconds. The renderer packs those 216 pictures into an 18 × 12 sheet. The AnimSpec image layer reads it at 12 fps, holding each picture for two frames of a 24 fps film. FFmpeg scales, mixes and encodes. The script checks repeated frames against the artwork and screens the export for flashes before release.</p>
+ <h3>Why 432 frames?</h3>
+ <p>Each short lasts <strong>18 seconds</strong>. At 24 frames per second, the finished video contains <strong>18 × 24 = 432 video frames</strong>.</p>
+ <p>The scene generates 12 drawings per second. <strong>18 × 12 = 216 drawings</strong> fit on a sprite sheet with 18 columns and 12 rows. AnimSpec holds each drawing for two frames, so 216 × 2 = 432.</p>
+ <figure class="filmstrip">
+ ${[27, 28].map((n) => `<div><b>Drawing ${n}</b>${[2 * n - 1, 2 * n].map((frame) => `<span><i style="--col:${(n - 1) % 18}"></i>Frame ${frame}</span>`).join("")}</div>`).join("")}
+ <figcaption>Watch Pip jump in <a href="#sky">Skybound Courier</a>. Open “Inspect the drawings” and move the slider one step. The frame numbers advance by two.</figcaption>
+ </figure>
+ <p>FFmpeg scales the frames, mixes the sound and encodes the MP4. The script checks repeated frames against the artwork and screens the video for flashes. Rendering time depends on your computer.</p>
  <h3>Choose the right tool</h3><p>Plan a story with ${skill("director")}. Draw tiles and characters with ${skill("pixel-sprite")}. Use ${skill("game-trailer")} for console palettes and beat-timed title cards. These shorts use custom scenes, the shared kit and AnimSpec’s image layer.</p>
  <p>In the <a href="#vocab">vocabulary explorer</a>, choose <code>arcade</code> for sprite actors or <code>retro</code> for tunnels and plasma. Ask for contributed layers such as <code>image</code> and <code>hud-score</code> by name.</p>
  <a href="#prompt">Build a story prompt →</a> · <a href="https://animspec.github.io/Stem/">STEM Lab</a> · <a href="https://animspec.github.io/character-guide/">Character Guide</a> · <a href="https://animspec.github.io/video-director/">Video Director</a></article></section>`;
@@ -511,9 +537,9 @@ function credits() {
 function route() {
   unmount?.();
   unmount = null;
-  const game = stories.find((f) => f.game && location.hash === "#play-" + f.id);
+  const game = stories.find((f) => f.game && location.hash === f.href);
   const hash = location.hash.slice(1),
-    film = stories.find((f) => f.id === hash);
+    film = stories.find((f) => f.filmHref === location.hash);
   let section = film ? "floor" : hash || "floor";
   all("video").forEach((v) => {
     v.onvolumechange = v.onplaying = v.onerror = v.ontimeupdate = null;
@@ -536,14 +562,20 @@ function route() {
     const key = hash.startsWith("v") ? "vocab" : hash.split("-")[0];
     workshop(key, hash.includes("-") ? hash.slice(hash.indexOf("-") + 1) : "");
     section = "workshop";
-  } else floor();
+  } else {
+    section = "floor";
+    floor();
+  }
   all("nav a").forEach((a) => {
     if (a.hash === "#" + section) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   document.title =
-    (film?.title || $("main h1")?.textContent || "Arcade floor") +
-    " · AnimSpec Arcade";
+    (game?.title ||
+      film?.title ||
+      (section === "floor"
+        ? "Arcade floor"
+        : $("main h1").textContent.trim())) + " · AnimSpec Arcade";
   if (!document.activeElement?.matches(".cab")) window.scrollTo(0, 0);
   if (!$(".floor")) app.focus({ preventScroll: true });
 }

@@ -84,7 +84,7 @@ const decor = {
 };
 export function cabinet(f) {
   const icon = '<svg viewBox="0 0 26 34">' + decor[f.id] + "</svg>";
-  return `<a class="cab ${f.id}" href="#${f.game ? "play-" : ""}${f.id}" aria-label="${f.id === "midnight" ? "Mix demo" : f.game ? "Play game" : "Play story"} — ${f.title}">
+  return `<a class="cab ${f.id}" href="${f.href}" aria-label="${f.id === "midnight" ? "Mix demo" : f.game ? "Play game" : "Play story"} — ${f.title}">
  ${machine(f.id)}
  <div class="marquee">${icon}<strong>${f.title}</strong>${icon}</div>
  <div class="display"><img width="240" height="160" alt="" src="films/${f.id}.png"><video playsinline muted loop preload="none" aria-hidden="true" poster="films/${f.id}.png" src="films/${f.id}.mp4"></video></div>

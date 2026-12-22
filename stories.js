@@ -319,7 +319,12 @@ export const stories = [
     challenge:
       "Replace the heart with a seedling. Try a one-second delay, then five. Which feels more like recognition?",
   },
-];
+].map((story) => ({
+  ...story,
+  filmHref: "#" + story.id,
+  href: (story.game ? "#play-" : "#") + story.id,
+}));
+
 export const vocab = [
   [
     "grid",

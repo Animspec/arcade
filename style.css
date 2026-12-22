@@ -1102,3 +1102,51 @@ label {
     font-size: 13px;
   }
 }
+
+.more {
+  scroll-margin: 18px;
+}
+.filmstrip {
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 820px;
+}
+.filmstrip div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  text-align: center;
+  color: var(--cyan);
+  font-size: 14px;
+}
+.filmstrip div:nth-child(2) {
+  color: #ffe577;
+}
+.filmstrip b,
+.filmstrip figcaption {
+  grid-column: 1/-1;
+}
+.filmstrip b {
+  font:
+    17px Silk,
+    monospace;
+}
+.filmstrip i {
+  display: block;
+  aspect-ratio: 3/2;
+  margin: 4px 0;
+  border-radius: 5px;
+  background: url(films/sky-sheet.png) calc(100% * var(--col) / 17)
+    calc(100% / 11) / 1800% 1200%;
+  image-rendering: pixelated;
+}
+.filmstrip figcaption {
+  color: #c8c5df;
+}
+@media (max-width: 580px) {
+  .filmstrip {
+    grid-template-columns: 1fr;
+  }
+}
