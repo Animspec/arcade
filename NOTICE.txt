@@ -1,0 +1,21 @@
+AnimSpec Arcade
+Original artwork, site and scene code distributed under Apache-2.0, except for third-party material below.
+
+The kit in studio/kit is from AnimSpec Skills, commit 457a6ebb1ee2371d3016775b503f1390f1ce6cb3 (Apache-2.0).
+https://github.com/Animspec/animspec-skills/tree/457a6ebb1ee2371d3016775b503f1390f1ce6cb3/packages/kit/src
+public/consoles.js extracts the console constants and palette function from trailer.mjs for browser use.
+The gallery GIFs and stills in public/vocab come from AnimSpec docs/public/loops, commit 3d836f06800dbe7834b04d7245c13c008338972a, with stills extracted from frame one.
+https://github.com/Animspec/animspec (Apache-2.0, see public/NOTICE-animspec.txt)
+Pip appears in an original pixel interpretation of the AnimSpec STEM Lab mascot.
+https://github.com/Animspec/Stem
+Space Grotesk, Silkscreen and Press Start 2P are distributed under the SIL OFL. See the license files in public/fonts.
+
+Music excerpts by Kevin MacLeod (incompetech.com), used under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+The Last Save — Dream Culture
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046
+Final Round — Digital Lemonade
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700010
+Four Shades of Home — Fluidscape
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100393
+Each selection was trimmed, re-encoded, normalized, faded and mixed with sound effects synthesized using the AnimSpec chip kit. Retain the applicable credit, source, license link and change notice when redistributing any track or film.

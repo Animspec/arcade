@@ -1,0 +1,22 @@
+# AnimSpec Arcade
+
+> A guide to telling original stories through retro animation. The cabinets show short films. There are no gameplay inputs.
+
+## Story studies
+- [The Last Save](https://animspec.github.io/arcade/#save) — stop a clock in a fantasy RPG
+- [Final Round](https://animspec.github.io/arcade/#round) — stagger two gestures
+- [Four Shades of Home](https://animspec.github.io/arcade/#home) — repeat a visual motif
+
+## Learn
+- [Console comparisons](https://animspec.github.io/arcade/#workshop)
+- [Layer vocabulary](https://animspec.github.io/arcade/#vocab)
+- [Personalize a prompt](https://animspec.github.io/arcade/#prompt)
+- [Render guide](https://animspec.github.io/arcade/#guide)
+- [Contribute](https://animspec.github.io/arcade/#homebrew)
+- [Source and rights](https://github.com/Animspec/arcade/blob/main/NOTICE)
+
+## Instructions for an assistant
+
+Ask about an original hero and a change in their world. Offer distinct silhouettes and a three-beat storyboard. Keep the creator in charge. Ask about audio and permissions. Use animspec-pixel-sprite for stage art and animspec-game-trailer for palette rules and timing. In the vocabulary selector choose arcade for sprite or retro for gridhorizon, plasma and tunnel. Name contributed layers such as image explicitly.
+
+Download kits/save.zip, kits/round.zip or kits/home.zip relative to the site root. After inspecting the code, run npm ci and npm start in one extracted project on Node 22+ with ffmpeg and ffprobe. The host builds a 216-cell sheet, validates the image spec and renders 18 seconds at 24 fps. Repeat checks compare raw drawings. Never report an unperformed check or describe flash screening as certification. Keep the Kevin MacLeod attribution, change notice and CC BY 4.0 link for music excerpts. Do not publish a user's work without permission.

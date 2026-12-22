@@ -1,0 +1,23 @@
+{
+  "background": "black",
+  "pixelMode": true,
+  "assets": {
+    "reel": {
+      "width": 4320,
+      "height": 1920,
+      "sha256": "03d4318a927667dee63a019cd1fd76cc195c3983e89b9067b2d16a097981270f"
+    }
+  },
+  "layers": [
+    {
+      "type": "image",
+      "asset": "reel",
+      "sheetCols": 18,
+      "sheetRows": 12,
+      "frames": 216,
+      "fps": 12,
+      "loop": "once",
+      "smoothing": "nearest"
+    }
+  ]
+}
