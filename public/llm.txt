@@ -1,6 +1,6 @@
 # AnimSpec Arcade
 
-> A guide to telling original stories through retro animation. The cabinets show short films. There are no gameplay inputs.
+> A guide to telling original stories through retro animation. Eight cabinets have films and source. Four include games and one includes a live visual mixer.
 
 ## Story studies
 - [The Last Save](https://animspec.github.io/arcade/#save) — stop a clock in a fantasy RPG
@@ -19,11 +19,14 @@
 
 Ask about an original hero and a change in their world. Offer distinct silhouettes and a three-beat storyboard. Keep the creator in charge. Ask about audio and permissions. Use animspec-pixel-sprite for stage art and animspec-game-trailer for palette rules and timing. In the vocabulary selector choose arcade for sprite or retro for gridhorizon, plasma and tunnel. Name contributed layers such as image explicitly.
 
-Download kits/save.zip, kits/round.zip, kits/home.zip, kits/bloom.zip or kits/relay.zip relative to the site root. After inspecting the code, run npm ci and npm start in one extracted project on Node 22+ with ffmpeg and ffprobe. The host builds a 216-cell sheet, validates the image spec and renders 18 seconds at 24 fps. Repeat checks compare raw drawings. Never report an unperformed check or describe flash screening as certification. Keep the Kevin MacLeod attribution, change notice and CC BY 4.0 link for music excerpts. Do not publish a user's work without permission.
+Download kits/save.zip, kits/round.zip, kits/home.zip, kits/bloom.zip, kits/relay.zip, kits/metro.zip, kits/sky.zip or kits/midnight.zip relative to the site root. After inspecting the code, run npm ci and npm start in one extracted project on Node 22+ with ffmpeg and ffprobe. The host builds a 216-cell sheet, validates the image spec and renders 18 seconds at 24 fps. Repeat checks compare raw drawings. Never report an unperformed check or describe flash screening as certification. Keep the Kevin MacLeod attribution, change notice and CC BY 4.0 link for music excerpts. Do not publish a user's work without permission.
 
-## Playable cabinets
+## Interactive cabinets
+- [Metro Justice](https://animspec.github.io/arcade/#play-metro) — walk, strike and guard against ticket bots. The film at #metro demonstrates the CPS-1 color study.
+- [Skybound Courier](https://animspec.github.io/arcade/#play-sky) — help Pip jump between seven rooftops. The film at #sky demonstrates gravity and landing tests.
+- [After Midnight](https://animspec.github.io/arcade/#play-midnight) — mix plasma, gridhorizon and tunnel with three palettes and four speeds. The film at #midnight changes effect every six seconds.
 - [Rune Bloom](https://animspec.github.io/arcade/#play-bloom) — turn-based RPG with visible enemy intent, timed showcase at #bloom, archive kits/bloom.zip
 - [Neon Relay](https://animspec.github.io/arcade/#play-relay) — steer through three lanes on a Mode 7 road, timed showcase at #relay, archive kits/relay.zip
 - [CPS-1 palette study](https://animspec.github.io/arcade/#cps) — a custom RGB444 and 4-bit brightness demonstration with one shared brightness level. The trailer skill has no native CPS selector.
 
-To remix either new cabinet, edit the turn choices or lanes in the scene module. The playable version takes browser input and draws with the Pixel Sprite kit. The separate deterministic film uses scripted moves, an AnimSpec image layer and FFmpeg. The archives include a play directory for a local HTTP server.
+To remix an interactive cabinet, edit its scene module. The playable version takes browser input and draws with the Pixel Sprite kit. The separate deterministic film uses scripted moves, an AnimSpec image layer and FFmpeg. The archives include a play directory for a local HTTP server.

@@ -100,10 +100,58 @@ test("CPS-1 study quantizes RGB and preserves alpha", () => {
   assert.deepEqual([...cpsPalette(sample(), 0)], [85, 11, 0, 129]);
 });
 test("Browser kit draws the same artwork as the Node scenes", async () => {
-  for (const game of ["bloom", "relay"]) {
+  for (const game of ["bloom", "relay", "sky", "metro"]) {
     const browser = await import("../public/games/" + game + ".mjs");
     const node = await import("./" + game + ".mjs");
     for (const t of [0, 2.25, 8, 16.75])
       assert.equal(digest(browser.frame(t).d), digest(node.frame(t).d));
   }
+});
+
+import * as metro from "./metro.mjs";
+import * as sky from "./sky.mjs";
+import * as midnight from "./midnight.mjs";
+
+test("Ticket bots can be guarded, defeat Nova, or be cleared across both blocks", () => {
+  const nova = metro.start(),
+    defended = metro.start(),
+    idle = metro.start();
+  for (let i = 0; i < 520; i++) {
+    metro.step(nova, { right: true, strike: true });
+    metro.step(defended, { guard: true });
+    metro.step(idle, {});
+  }
+  assert.equal(defended.hp, 8);
+  assert.equal(idle.hp, 0);
+  assert.match(nova.end, /Line open/);
+  assert.equal(nova.zone, 2);
+  assert.equal(nova.score, 1600);
+  assert.equal(metro.start().score, 0);
+});
+test("Pip can deliver every letter or fall and return to a checkpoint", () => {
+  const a = sky.start();
+  for (let i = 0; i < 360; i++)
+    sky.step(a, { right: true, jump: i >= 24 && (i - 24) % 50 === 0 });
+  assert.match(a.end, /Delivered/);
+  assert.equal(a.hearts, 3);
+  assert.equal(sky.count(a), 3);
+  const b = sky.start();
+  while (b.hearts === 3 && b.tick < 100) sky.step(b, { right: true });
+  assert.equal(b.hearts, 2);
+  assert.equal(b.checkpoint, 0);
+  assert.equal(b.x, 20);
+  for (let i = 0; i < 300; i++) sky.step(b, { right: true });
+  assert.equal(b.hearts, 0);
+});
+test("Three effects and three palettes give nine distinct, repeatable frames", () => {
+  const seen = new Set();
+  for (const mode of midnight.modes.keys())
+    for (const palette of Object.keys(midnight.colors)) {
+      const snapshot = (t) => digest(midnight.draw(t, { mode, palette }).d);
+      const a = snapshot(1);
+      assert.notEqual(a, snapshot(2));
+      assert.equal(a, snapshot(1));
+      seen.add(a);
+    }
+  assert.equal(seen.size, 9);
 });

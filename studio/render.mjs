@@ -15,6 +15,41 @@ import { sfx, RATE, wav } from "./kit/chip.mjs";
 import { W as width, H as height } from "./art.mjs";
 
 const projects = {
+  sky: [
+    "Inspired",
+    "USUAN1600022",
+    28,
+    [
+      [2, "turn"],
+      [3.1, "coin"],
+      [7.1, "coin"],
+      [10.9, "coin"],
+      [13.8, "match"],
+    ],
+  ],
+  metro: [
+    "Digital Lemonade",
+    "USUAN1700010",
+    20,
+    [
+      [1.5, "whoosh"],
+      [3, "select"],
+      [5, "coin"],
+      [8, "select"],
+      [12, "select"],
+      [14, "match"],
+    ],
+  ],
+  midnight: [
+    "Fluidscape",
+    "USUAN1100393",
+    96,
+    [
+      [0.3, "blip"],
+      [6, "turn"],
+      [12, "whoosh"],
+    ],
+  ],
   bloom: [
     "Dream Culture",
     "USUAN1300046",

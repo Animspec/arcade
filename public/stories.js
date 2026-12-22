@@ -1,5 +1,120 @@
 export const stories = [
   {
+    id: "metro",
+    game: true,
+    live: true,
+    title: "Metro Justice",
+    genre: "Beat ’em up",
+    track: "Digital Lemonade",
+    isrc: "USUAN1700010",
+    hook: "The last train is stuck at the station. Help Nova clear two blocks of rogue ticket bots before the city shuts down.",
+    lesson: "Give the player time to react",
+    tech: "Stage a punch",
+    beats: [
+      [
+        0,
+        "Last train",
+        "Two ticket bots close in on Nova under the station sign.",
+      ],
+      [
+        2,
+        "Read the warning",
+        "An exclamation mark gives Nova half a second to raise a shield.",
+      ],
+      [
+        3,
+        "Counterattack",
+        "The pink glove connects. A star marks the hit and the bots slide back.",
+      ],
+      [
+        5,
+        "Follow GO",
+        "The first block is clear. Walk right to scroll the street.",
+      ],
+      [
+        8,
+        "Hold the platform",
+        "Three bots crowd the second block. Nova can hit several with one swing.",
+      ],
+      [14, "Line open", "The last bot drops out. The route home is clear."],
+    ],
+    code: "if (b.wind) {\n  if (--b.wind === 0) {\n    // Resolve the attack here.\n  }\n}",
+    explain:
+      "A nearby bot starts a countdown at 15. At 30 game updates per second that gives you half a second to guard. A hit interrupts the countdown. The final color pass uses the Arcade CPS-1 palette study.",
+    challenge:
+      "Try a slower bot. Set its warning to 24 ticks and give its eyes a different color. Can you read the timing without the exclamation mark?",
+  },
+  {
+    id: "sky",
+    game: true,
+    live: true,
+    title: "Skybound Courier",
+    genre: "Platformer",
+    track: "Inspired",
+    isrc: "USUAN1600022",
+    hook: "Pip has three letters to collect, seven rooftops to cross and one last postbox to reach before the morning flight.",
+    lesson: "Build a jump with two numbers",
+    tech: "Plot a jump",
+    beats: [
+      [
+        0,
+        "Find the gap",
+        "Pip starts on the lowest roof. The first letter is one jump away.",
+      ],
+      [
+        3,
+        "First pickup",
+        "The mail counter changes as Pip passes through the envelope.",
+      ],
+      [
+        7,
+        "Drop onto the fourth roof",
+        "A longer fall buys Pip more time to travel sideways.",
+      ],
+      [11, "Above the clouds", "The third letter waits on the highest roof."],
+      [
+        14,
+        "Special delivery",
+        "All three letters reach the postbox on the final roof.",
+      ],
+    ],
+    code: "// At takeoff, vy starts at -6.5\na.vy += 0.39\na.y += a.vy",
+    explain:
+      "The screen counts down from the top. Negative velocity lifts Pip. Each update adds gravity until Pip slows, turns and falls. Landing is possible only when Pip crosses a rooftop on the way down.",
+    challenge:
+      "Try changing gravity to 0.45. Predict which gaps will get harder, then play the route and check your prediction.",
+  },
+  {
+    id: "midnight",
+    game: true,
+    live: true,
+    title: "After Midnight",
+    genre: "Demoscene",
+    track: "Fluidscape",
+    isrc: "USUAN1100393",
+    hook: "At midnight a signal slips through the city lights. Mix its three scenes live and see who answers.",
+    lesson: "Color a moving pattern",
+    tech: "Mix a signal",
+    beats: [
+      [0, "The city sleeps", "A wireframe beacon turns in a field of plasma."],
+      [
+        6,
+        "A signal rises",
+        "A striped sun emerges over a grid of lights. The grid lines spread as they approach you.",
+      ],
+      [
+        12,
+        "We are not alone",
+        "The beacon returns inside a tunnel. Expanding rings carry the reply.",
+      ],
+    ],
+    code: '{ "type": "tunnel", "rings": 14, "speed": 0.32 }',
+    explain:
+      "Try this layer with the retro vocabulary. The demo draws AnimSpec’s plasma, gridhorizon and tunnel in grayscale. The scene code maps each brightness to a color, then adds the skyline, wireframe and captions. Pause and swap palettes to see which details stand out.",
+    challenge:
+      "Add a six-color palette in midnight.mjs, darkest first. Keep one bright color for the signal. Does the same sequence now feel like a warning or an invitation?",
+  },
+  {
     id: "bloom",
     game: true,
     title: "Rune Bloom",

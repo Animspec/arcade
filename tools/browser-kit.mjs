@@ -24,5 +24,36 @@ writeFileSync(
     kit.slice(kit.indexOf("/** Mode 7")),
   ].join("\n"),
 );
-for (const name of ["art", "bloom", "relay", "kit/font"])
+for (const name of [
+  "art",
+  "bloom",
+  "relay",
+  "metro",
+  "sky",
+  "midnight",
+  "kit/font",
+])
   copyFileSync("studio/" + name + ".mjs", out + name + ".mjs");
+import { effects } from "../studio/effects.mjs";
+copyFileSync("studio/cps.js", out + "cps.js");
+// Keep the exact installed primitive methods. Adapt only their canvas and
+// parameter helpers for the fixed black/white input palette in midnight.mjs.
+writeFileSync(
+  out + "effects.mjs",
+  `// Generated from AnimSpec 1.1.1 (Apache-2.0) by tools/browser-kit.mjs.
+// See NOTICE-animspec.txt. The host supplies a monochrome palette.
+export function createCanvas(width,height){
+  const el=document.createElement('canvas')
+  el.width=width
+  el.height=height
+  return el
+}
+const num=(l,k,d)=>l[k]??d, TAU=2*Math.PI
+const rgbOfColour=c=>c==='black'?[0,0,0]:[255,255,255]
+export const effects={
+${Object.entries(effects)
+  .map(([name, p]) => name + ":{" + p.draw.toString() + "}")
+  .join(",\n")}
+}
+`,
+);

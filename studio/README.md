@@ -23,11 +23,15 @@ The scene draws 216 pictures, arranged left to right across 18 columns and 12 ro
 
 See NOTICE for music attribution. Keep the correct credit when you share. The matching music excerpt is included so no paid service or API key is required.
 
-## Play the two new cabinets
+## Run an interactive cabinet
 
-Rune Bloom (bloom.mjs) and Neon Relay (relay.mjs) include playable browser examples. In either extracted ZIP, run `python3 -m http.server 3000 --directory play` from the project root and open http://localhost:3000/. The browser version uses a portable subset of the same Pixel Sprite Stage kit as the film. The example starts with sound off.
+Rune Bloom, Neon Relay, Metro Justice, Skybound Courier and After Midnight include playable browser examples. In any of those extracted ZIPs, run `python3 -m http.server 3000 --directory play` from the project root and open http://localhost:3000/. The browser version uses a portable subset of the same Pixel Sprite Stage kit as the film. The example starts with sound off.
 
-In the full repository run `npm start -- bloom` or `npm start -- relay` inside studio. In the film, frame(t) supplies the moves. In the browser, play.js supplies them. Edit the root scene module to change the film, then copy that module into play to give the browser the same changes.
+In the full repository run `npm start -- bloom` or `npm start -- relay` inside studio. In the film, frame(t) supplies the moves. In the browser, play.js or live.js handles input. Edit the root scene module to change the film, then copy that module into play to give the browser the same changes.
 
 - Rune Bloom — try a lighter even-turn hit in threat(). Guard blocks a blow and charges Spark. One herb can restore up to eight HP before a hit.
 - Neon Relay — change the seven lanes in route. Choose -1, 0 or 1. A power cell reaches the car every two seconds. Keep the hit sound cues in render.mjs in sync with the film's route.
+
+- Metro Justice (metro) — walk with A and D, use Space to strike and Shift to guard. Experiment with the 15-tick attack warning. cps.js applies the palette after the sprites are drawn.
+- Skybound Courier (sky) — move with the arrows and jump with Space. Change the gravity in step() and test whether Pip can still reach every roof.
+- After Midnight (midnight) — use keys 1–3 to change effects and Space to pause. Add your own six hex colors in colors. The Node version reads three drawing methods from AnimSpec. The browser copy of effects.mjs wraps them for the DOM. Keep these two adapter files separate. The film plays each effect for six seconds.

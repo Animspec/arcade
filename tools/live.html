@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AnimSpec Arcade</title>
+  <style>
+    body {
+      color: #fff;
+      background: #120f28;
+      max-width: 650px;
+      margin: auto;
+      padding: 20px;
+      font: 18px system-ui;
+    }
+    canvas {
+      width: 100%;
+      image-rendering: pixelated;
+    }
+    button {
+      padding: 13px 16px;
+      margin: 8px 4px;
+      color: #191332;
+      background: #81ebef;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button {
+      touch-action: none;
+      user-select: none;
+    }
+    button[aria-pressed="true"] {
+      background: #ffbd54;
+    }
+    select {
+      padding: 8px;
+      margin: 8px;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    output {
+      display: block;
+    }
+  </style>
+  <h1>AnimSpec Arcade</h1>
+  <p></p>
+  <main>
+    <canvas width="240" height="160"></canvas>
+    <div class="controls"></div>
+    <output aria-live="polite"></output><button class="reset">Restart</button>
+  </main>
+  <script type="module">
+    import * as game from "./ID_HERE.mjs";
+    import { mountLive } from "./live.js";
+    document.title = document.querySelector("h1").textContent = game.title;
+    document.querySelector("p").textContent = game.instructions;
+    mountLive(document.querySelector("main"), game);
+  </script>
+</html>

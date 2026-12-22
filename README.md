@@ -2,10 +2,13 @@
 
 [Enter the arcade](https://animspec.github.io/arcade/) · [Workshop](https://animspec.github.io/arcade/#workshop) · [Render guide](https://animspec.github.io/arcade/#guide) · [Contribute](CONTRIBUTING.md)
 
-Five original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Rune Bloom and Neon Relay also let you play. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
+Eight original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Four cabinets are playable games and After Midnight lets you mix effects live. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
 
 | Film | Try it | Project |
 | --- | --- | --- |
+| [Play Metro Justice](https://animspec.github.io/arcade/#play-metro) | Read a warning and guard against ticket bots on a CPS-inspired street | [ZIP](public/kits/metro.zip) |
+| [Play Skybound Courier](https://animspec.github.io/arcade/#play-sky) | Jump across seven roofs with Pip and collect the mail | [ZIP](public/kits/sky.zip) |
+| [Mix After Midnight](https://animspec.github.io/arcade/#play-midnight) | Change the effect, palette and speed of a live demoscene | [ZIP](public/kits/midnight.zip) |
 | [Play Rune Bloom](https://animspec.github.io/arcade/#play-bloom) | Time a guard and charge a spell in a turn-based RPG | [ZIP](public/kits/bloom.zip) |
 | [Play Neon Relay](https://animspec.github.io/arcade/#play-relay) | Race the blackout and collect five power cells | [ZIP](public/kits/relay.zip) |
 | [The Last Save](https://animspec.github.io/arcade/#save) | Freeze the village while a lantern keeps breathing | [ZIP](public/kits/save.zip) |
@@ -16,13 +19,13 @@ The player lets you jump to a story beat or inspect an individual drawing. The c
 
 ## Run locally
 
-Serve the public folder with any static HTTP server, for example:
+Choose a static server with HTTP range support so the story buttons can seek inside a movie. From the project root with Node.js 22.12 or newer, run the following command.
 
 ```sh
-python3 -m http.server 3000 --directory public
+npx vite@7 preview --outDir public --host 127.0.0.1 --port 3000
 ```
 
-Open http://localhost:3000/. Browser modules and asset links are relative so this also works at the GitHub Pages project path.
+Open http://127.0.0.1:3000/. Browser modules and asset links are relative so this also works at the GitHub Pages project path.
 
 ## Rebuild and test
 
@@ -36,6 +39,9 @@ npm start -- round
 npm start -- home
 npm start -- bloom
 npm start -- relay
+npm start -- metro
+npm start -- sky
+npm start -- midnight
 cd ..
 node tools/city.mjs
 bash tools/package.sh
@@ -48,10 +54,12 @@ The gh-pages branch serves the public tree. When publishing a new version, verif
 
 ## Credits
 
-See [NOTICE](NOTICE) for the adapted and vendored AnimSpec code, fonts, gallery examples, sound effects and music. Three tracks by Kevin MacLeod (incompetech.com) were edited and mixed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the applicable credits when sharing a remix. The original code and artwork use [Apache 2.0](LICENSE).
+See [NOTICE](NOTICE) for the adapted and vendored AnimSpec code, fonts, gallery examples, sound effects and music. Four tracks by Kevin MacLeod (incompetech.com) were edited and mixed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the applicable credits when sharing a remix. The original code and artwork use [Apache 2.0](LICENSE).
 
 ## Interactive studies
 
 The [CPS-1 color study](https://animspec.github.io/arcade/#cps) demonstrates 4-bit RGB channels and a shared brightness slider. It is a local teaching example. The four original console mappings come from the trailer kit.
 
-The playable RPG and race use a portable subset of the AnimSpec Pixel Sprite kit and the same scene functions as the scripted film. After editing studio/bloom.mjs or studio/relay.mjs, run `node tools/browser-kit.mjs` to refresh the browser copies. The packaging script does this automatically. The new ZIPs include standalone playable versions in play/.
+The four games use a portable subset of the AnimSpec Pixel Sprite kit and the same scene functions as the scripted film. After Midnight uses the three AnimSpec primitive drawing methods with a browser canvas adapter. After editing a studio scene, run `node tools/browser-kit.mjs` to refresh the browser copies. The packaging script does this automatically. All five interactive ZIPs include standalone versions in play/.
+
+[Browse good first issues](https://github.com/Animspec/arcade/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) to help build a game mechanic. A focused contribution can start with a function and tests. See [CONTRIBUTING.md](CONTRIBUTING.md).

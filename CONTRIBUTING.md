@@ -2,6 +2,10 @@
 
 Start with [a pitch](https://github.com/Animspec/arcade/issues/new) or use the [checklist and optional AI prompt](https://animspec.github.io/arcade/#homebrew). GitHub issues are public. Use a creator handle and keep contact details, school names, private files and credentials out. For a classroom review, hand the project to a teacher privately.
 
+## Try a first issue
+
+[Choose an open starter task](https://github.com/Animspec/arcade/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Each issue lists the files, expected behavior and test command. For these small code contributions, follow the issue checklist and link the issue in your pull request. The full cabinet checklist below applies when you submit a complete study.
+
 ## Pitch
 
 Give the cabinet a name and describe a character, a rule of their world and the moment the rule changes. What can someone learn by remixing it? One sentence is fine. Choose an original idea and a genre. Use references for techniques. Keep copied characters, melodies, logos and screens out.
