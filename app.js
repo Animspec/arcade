@@ -1,5 +1,8 @@
-import { stories, vocab } from "./stories.js";
-import { cabinet, logo } from "./machines.js";
+import { mount } from "./games/play.js";
+import { cpsPalette } from "./games/cps.js";
+let unmount;
+import { stories, vocab } from "./stories.js?v=2";
+import { cabinet, logo } from "./machines.js?v=2";
 import { CONSOLES, applyPalette } from "./consoles.js";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
@@ -58,11 +61,11 @@ const title = (tag, text, sub) =>
   `<div class="intro"><span class="pixel">${tag}</span><h1>${text}</h1><p>${sub}</p></div>`;
 function floor() {
   app.innerHTML = `<section class="floor"><h1 class="logo"><i></i>${logo()}<i></i></h1>
- <p class="tag">Pick a cabinet. Watch a story. Remix the source.</p>
+ <p class="tag">Play a game. Watch a story. Remix the source.</p>
  <div class="row">${stories.map(cabinet).join("")}</div>
- <div class="hint"><kbd>←</kbd><kbd>→</kbd> Select cabinet <span></span><kbd>Enter</kbd> Play story</div>
+ <div class="hint"><kbd>←</kbd><kbd>→</kbd> Select cabinet <span></span><kbd>Enter</kbd> Open cabinet</div>
  </section>`;
-  if (played.size === 3)
+  if (played.size >= 3)
     app.insertAdjacentHTML(
       "beforeend",
       '<a class="bonus" href="https://animspec.github.io/Stem/"><img width="55" src="pip.svg" alt=""><span><b>Achievement unlocked · Full house</b>Pip has a delivery for you. Make a robot wave in STEM Lab →</span></a>',
@@ -99,7 +102,7 @@ function floor() {
     };
   });
   if (recent) {
-    cards[selected].focus({ preventScroll: true });
+    cards[selected].focus();
     recent = null;
   }
 }
@@ -119,7 +122,10 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     const idx = cards.indexOf(document.activeElement);
     selected =
-      idx < 0 ? selected : (idx + (e.key === "ArrowRight" ? 1 : -1) + 3) % 3;
+      idx < 0
+        ? selected
+        : (idx + (e.key === "ArrowRight" ? 1 : -1) + cards.length) %
+          cards.length;
     cards[selected].focus();
   }
   if (e.key === "Enter" && [document.body, app].includes(e.target))
@@ -127,6 +133,37 @@ document.addEventListener("keydown", (e) => {
 });
 const download = (f) =>
   `<a class="cta" href="kits/${f.id}.zip" download>↓ Download project</a>`;
+function playable(f) {
+  const race = f.id === "relay";
+  app.innerHTML = `<section class="page ${f.id}">${back}
+ <div class="screening playroom"><div class="board">
+ <div class="player"><canvas width="240" height="160" role="img" aria-label="${f.title} game"></canvas></div>
+ <div class="controls"></div>
+ <output aria-live="polite"></output>
+ <button class="reset">↻ Restart</button></div>
+ <div><span class="pixel">${f.genre} · Playable</span><h1>${f.title}</h1>
+ <p class="lead">${f.hook}</p>
+ ${
+   race
+     ? `<p>Press Start, then use <b>← →</b> or tap the steering buttons to move one lane. Follow the lane cue at the top. Each cell reaches your car two seconds after the previous one.</p>
+ <p>Collect five before the 16-second timer expires. A perfect run collects all seven.</p>`
+     : `<p>Clear the owl’s curse before Mira runs out of HP. Pick a move or press its number. The owl replies after each move.</p>
+ <p><b>1 · Spark</b> removes 4 curse points.<br><b>2 · Guard</b> blocks one hit and charges your next Spark to 8.<br><b>3 · Herb</b> restores up to 8 HP once.</p>`
+ }
+ <a class="cta" href="#${f.id}">Watch the short & learn →</a> ${download(f)}
+ <p class="credit">Try <a href="#cps-${f.id}">CPS-1 colors in the lab →</a></p></div>
+ </div></section>`;
+  const board = $(".board");
+  import("./games/" + f.id + ".mjs")
+    .then((game) => {
+      if (board.isConnected) unmount = mount(board, game, race, ping);
+    })
+    .catch(() => {
+      if (board.isConnected)
+        board.querySelector("output").textContent =
+          "Game unavailable. Reload to retry or watch the short.";
+    });
+}
 function story(f) {
   const { title: name, id } = f;
   app.innerHTML = `<section class="page ${id}">${back}
@@ -139,7 +176,7 @@ function story(f) {
  <output></output><button id="inspect">Play from here</button>
  </details></div>
  <div><span class="pixel">${f.genre}</span><h1>${name}</h1><p class="lead">${f.hook}</p>
- <button class="cta" id="restart">↻ Replay</button> ${download(f)}
+ ${f.game ? `<a class="cta" href="#play-${f.id}">Play game →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
  <p class="credit">Music · ${music(f)}<br>Excerpt mixed with AnimSpec chip effects.</p></div></div>
  <div class="columns"><article id="transcript"><h2>Story</h2><p>Select a moment to play from there.</p>
  ${f.beats.map(([t, h, p]) => `<button class="beat" data-t="${t}"><time>00:${String(t).padStart(2, "0")}</time><span><b>${h}</b>${p}</span></button>`).join("")}</article>
@@ -232,8 +269,12 @@ function workshop(key, param) {
  <div class="tabs">${tools.map(([k, n]) => `<a class="${key === k ? "chosen" : ""}" href="#${k}">${n}</a>`).join("")}</div><article id="tool"></article></section>`;
   const box = $("#tool");
   if (key === "workshop") {
-    box.innerHTML = `<div class="meta"><h2>One scene, four eras</h2><label>Scene <select id="scene">${opt(stories.map((f) => f.title))}</select></label></div>
+    box.innerHTML = `<div class="meta"><h2>One scene, five palettes</h2><label>Scene <select id="scene">${opt(stories.map((f) => f.title))}</select></label></div>
  <p>Compare color limits on the same 240 × 160 artwork. The labels show each machine’s native picture size. Only the palette changes here.</p>
+ <div class="cps"><canvas width="240" height="160" id="cps" aria-label="CPS-1 palette sample"></canvas><div><span class="pixel">Arcade study</span>
+ <h2>Capcom Play System</h2><p>This CPS-1 experiment gives red, green and blue 16 levels each. The original hardware also used four bits of brightness per palette entry. Here one slider changes all entries together.</p>
+ <label>Brightness <output id="level">15 / 15</output><input id="brightness" type="range" min="0" max="15" value="15"></label>
+ <small>Arcade’s own palette study · <a href="https://github.com/mamedev/mame/blob/master/src/mame/capcom/cps1_v.cpp#L2608-L2635">Hardware notes ↗</a></small></div></div>
  <div class="compare">${Object.entries(CONSOLES)
    .map(
      ([k, c], i) =>
@@ -242,14 +283,33 @@ function workshop(key, param) {
    .join("")}</div>
  <p>Find two objects that merge on the handheld. Increase their difference in brightness before adding detail. The palette rules come from ${skill("game-trailer")}.</p>`;
     const img = new Image();
-    img.onload = () =>
-      all("canvas").forEach((c) => {
+    function preview() {
+      const ctx = $("#cps").getContext("2d");
+      const level = Number($("#brightness").value);
+      $("#level").textContent = level + " / 15";
+      if (!img.naturalWidth) return;
+      ctx.drawImage(img, 0, 0);
+      const source = ctx.getImageData(0, 0, 240, 160);
+      cpsPalette(source.data, level);
+      ctx.putImageData(source, 0, 0);
+    }
+    $("#brightness").oninput = preview;
+    const sceneSelect = $("#scene");
+    sceneSelect.selectedIndex = Math.max(
+      0,
+      stories.findIndex((f) => f.id === param),
+    );
+    img.onload = () => {
+      if (!sceneSelect.isConnected) return;
+      preview();
+      all("canvas[data-console]").forEach((c) => {
         const ctx = c.getContext("2d");
         ctx.drawImage(img, 0, 0);
         const a = ctx.getImageData(0, 0, c.width, c.height);
         applyPalette({ d: a.data }, CONSOLES[c.dataset.console].palette);
         ctx.putImageData(a, 0, 0);
       });
+    };
     $("#scene").onchange = () =>
       (img.src = "films/" + stories[$("#scene").selectedIndex].id + ".png");
     $("#scene").onchange();
@@ -295,9 +355,10 @@ function studio(f) {
     `<h2>Direct a pixel story</h2><p>Write a brief for your AI assistant. Your ideas stay in this tab until you share them.</p><div class="columns"><form>
  <label>Your premise<textarea name="idea" rows="4" maxlength="800" placeholder="A courier must deliver one last memory before sunrise."></textarea></label>
  ${Object.entries({
-   Era: ["SNES", "Genesis", "Game Boy", "DOS"],
+   Era: ["SNES", "CPS-1 study", "Genesis", "Game Boy", "DOS"],
    Genre: [
      "Fantasy RPG",
+     "Turn-based RPG",
      "Fighting",
      "Adventure",
      "Racing",
@@ -325,13 +386,21 @@ function studio(f) {
   if (f) {
     form.idea.value = f.hook + " " + f.challenge;
     form.Genre.value = f.genre;
-    form.Era.value = { save: "SNES", round: "Genesis", home: "Game Boy" }[f.id];
+    form.Era.value = {
+      save: "SNES",
+      round: "Genesis",
+      home: "Game Boy",
+      bloom: "CPS-1 study",
+      relay: "SNES",
+    }[f.id];
   }
   form.oninput = () => {
     const { idea, Era, Genre, Mood, Seconds, Audio } = Object.fromEntries(
       new FormData(form),
     );
     const hint = {
+      "Turn-based RPG":
+        "a readable action menu, a visible enemy intent and a turn order",
       Fighting: "alternate poses and a health display",
       "Fantasy RPG": "a tile map and a dialogue panel",
       Adventure: "a repeating visual motif",
@@ -344,7 +413,7 @@ function studio(f) {
 
 ${idea.trim() || "Ask me who the hero is and what changes."}
 
-Use animspec-director to offer three distinct directions. Wait for my choice. Use animspec-pixel-sprite to sketch silhouettes and stage ${hint}. Use animspec-game-trailer for the era palette and shot timing. Keep a clear silhouette at native size.
+Use animspec-director to offer three distinct directions. Wait for my choice. Use animspec-pixel-sprite to sketch silhouettes and stage ${hint}. ${Era === "CPS-1 study" ? "Use the Arcade CPS-1 palette study (4 bits each for RGB and brightness). This is a custom color pass, not a built-in trailer console." : "Use animspec-game-trailer for the era palette and shot timing."} Keep a clear silhouette at native size.
 
 Storyboard
 0–${Math.floor(Seconds / 3)}s — establish a rule
@@ -366,14 +435,14 @@ function saveText(text) {
 }
 function guide() {
   app.innerHTML = `<section class="page">${title("Field guide", "From pixels to film", "Choose a lesson, change one detail, then render your own cut.")}
- ${stories.map((f) => `<article class="lesson ${f.id}"><a href="#${f.id}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="#${f.id}">Watch & learn →</a></div>${download(f)}</article>`).join("")}
+ ${stories.map((f) => `<article class="lesson ${f.id}"><a href="#${f.id}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="#${f.id}">Watch & learn →</a>${f.game ? ` · <a href="#play-${f.id}">Play game →</a>` : ""}</div>${download(f)}</article>`).join("")}
  <article><h2>Render your remix</h2>
  <p>On macOS or Linux, install <a href="https://nodejs.org/">Node.js 22+</a> with npm and <a href="https://ffmpeg.org/download.html">FFmpeg with ffprobe</a>. Extract one project ZIP and open a terminal in the folder containing package.json.</p><pre>node -v
 ffmpeg -version
 ffprobe -version
 npm ci
 npm start</pre>
- <p>Open <code>output/&lt;story&gt;/story.mp4</code>. Edit the scene’s <code>frame(t)</code> in save.mjs, round.mjs or home.mjs, then run <code>npm start</code> again. Save a copy first if you want to keep your previous cut.</p>
+ <p>Open <code>output/&lt;story&gt;/story.mp4</code>. Edit the scene’s <code>frame(t)</code> in the matching scene module, then run <code>npm start</code> again. Save a copy first if you want to keep your previous cut.</p>
  <h3>Why 432 frames?</h3><p>The scene draws 12 pictures a second for 18 seconds. The renderer packs those 216 pictures into an 18 × 12 sheet. The AnimSpec image layer reads it at 12 fps, holding each picture for two frames of a 24 fps film. FFmpeg scales, mixes and encodes. The script checks repeated frames against the artwork and screens the export for flashes before release.</p>
  <h3>Choose the right tool</h3><p>Plan a story with ${skill("director")}. Draw tiles and characters with ${skill("pixel-sprite")}. Use ${skill("game-trailer")} for console palettes and beat-timed title cards. These shorts use custom scenes, the shared kit and AnimSpec’s image layer.</p>
  <p>In the <a href="#vocab">vocabulary explorer</a>, choose <code>arcade</code> for sprite actors or <code>retro</code> for tunnels and plasma. Ask for contributed layers such as <code>image</code> and <code>hud-score</code> by name.</p>
@@ -412,12 +481,15 @@ My checks are self-reported. If I have a project, suggest one action per gap. Ne
   $("#save").onclick = () => saveText(out.value);
 }
 function credits() {
-  app.innerHTML = `<section class="page">${back}${title("Opening night", "Credits & licenses", "Three original animated shorts by AnimSpec Arcade.")}
+  app.innerHTML = `<section class="page">${back}${title("Arcade", "Credits & licenses", "Five original animated shorts by AnimSpec Arcade.")}
  <article><h2>Sound</h2>${stories.map((f) => "<p>" + f.title + " · " + music(f) + "</p>").join("")}<p>Tracks from incompetech.com were excerpted, faded, normalized and mixed with effects from the AnimSpec chip synthesizer.</p>
  <h2>Art & code</h2><p>Original pixel scenes, cabinet designs and source under <a href="${repo}/blob/main/LICENSE">Apache 2.0</a>. Animation kit and console rules from <a href="https://github.com/Animspec/animspec-skills">AnimSpec Skills</a>. Primitive examples from <a href="https://github.com/Animspec/animspec">AnimSpec</a>. Console names identify artistic references.</p>
  <p>Fonts under the SIL Open Font License · <a href="fonts/space-license.txt">Space Grotesk</a>, <a href="fonts/press-start-2p-license.txt">Press Start 2P</a> and <a href="fonts/silkscreen-license.txt">Silkscreen</a>.</p></article></section>`;
 }
 function route() {
+  unmount?.();
+  unmount = null;
+  const game = stories.find((f) => f.game && location.hash === "#play-" + f.id);
   const hash = location.hash.slice(1),
     film = stories.find((f) => f.id === hash);
   let section = film ? "floor" : hash || "floor";
@@ -425,15 +497,22 @@ function route() {
     v.onvolumechange = v.onplaying = v.onerror = v.ontimeupdate = null;
     v.pause();
   });
-  if (film) {
+  if (game) {
+    played.add(game.id);
+    section = "floor";
+    playable(game);
+  } else if (film) {
     played.add(hash);
     story(film);
   } else if (hash === "guide") guide();
   else if (hash === "homebrew") homebrew();
   else if (hash === "credits") credits();
-  else if (/^(workshop|vocab|prompt|v-)/.test(hash)) {
+  else if (hash.startsWith("cps")) {
+    workshop("workshop", hash.slice(4) || "round");
+    section = "workshop";
+  } else if (/^(workshop|vocab|prompt|v-)/.test(hash)) {
     const key = hash.startsWith("v") ? "vocab" : hash.split("-")[0];
-    workshop(key, hash.slice(hash.indexOf("-") + 1));
+    workshop(key, hash.includes("-") ? hash.slice(hash.indexOf("-") + 1) : "");
     section = "workshop";
   } else floor();
   all("nav a").forEach((a) => {

@@ -22,6 +22,8 @@ export function logo() {
  <use href="#face" fill="url(#title)"/></svg>`;
 }
 const themes = {
+  bloom: ["#ffadff", "#c953ff", "#752f9d", "#331853", "#ecadff"],
+  relay: ["#fff482", "#ff9945", "#a54824", "#4d1d29", "#ffde4a"],
   save: ["#7daaff", "#3d62ff", "#242289", "#101442", "#a8eeff"],
   round: ["#ff836c", "#f83650", "#8c1d45", "#3c112b", "#ffdfa0"],
   home: ["#66ffcd", "#00bfa2", "#086069", "#092e37", "#baffa1"],
@@ -63,6 +65,10 @@ function machine(id) {
  </svg>`;
 }
 const decor = {
+  bloom:
+    '<path fill="#f563ff" d="M13 1L24 15L13 32L2 15Z"/><path fill="#fffabb" d="M13 5L12 15H5ZM13 15H21L13 27Z"/>',
+  relay:
+    '<path fill="#ffcc47" d="M2 3H5V31H2Z"/><path fill="#fffabb" d="M5 4H25V19H5Z"/><path fill="#401945" d="M5 4H10V9H15V4H20V9H25V14H20V19H15V14H10V19H5V14H10V9H5ZM15 9V14H20V9Z"/>',
   save: '<path fill="#b4ebff" d="M14 0v4h3v15h-3v6h-2v-6H9V4h3V0z"/><path fill="#5888f7" d="M14 5h2v14h-2z"/><path fill="#ffb050" d="M5 19h16v3h-6v10h-4V22H5z"/>',
   round:
     '<path fill="#ffb245" d="M16 0L1 18h9L3 33l21-21h-9L23 0Z"/><path fill="#fff998" d="M16 1L3 16h10l-3 6 10-9h-8L20 1Z"/>',
@@ -70,10 +76,10 @@ const decor = {
 };
 export function cabinet(f) {
   const icon = '<svg viewBox="0 0 26 34">' + decor[f.id] + "</svg>";
-  return `<a class="cab ${f.id}" href="#${f.id}" aria-label="Play story — ${f.title}">
+  return `<a class="cab ${f.id}" href="#${f.game ? "play-" : ""}${f.id}" aria-label="Play ${f.game ? "game" : "story"} — ${f.title}">
  ${machine(f.id)}
  <div class="marquee">${icon}<strong>${f.title}</strong>${icon}</div>
  <div class="display"><img width="240" height="160" alt="" src="films/${f.id}.png"><video playsinline muted loop preload="none" aria-hidden="true" poster="films/${f.id}.png" src="films/${f.id}.mp4"></video></div>
- <span class="genre">${f.genre}</span><span class="start"><b aria-hidden="true"></b> Play story</span>
+ <span class="genre">${f.genre}</span><span class="start"><b aria-hidden="true"></b> Play ${f.game ? "game" : "story"}</span>
  </a>`;
 }
