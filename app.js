@@ -1,8 +1,9 @@
+import { mountLive } from "./games/live.js";
 import { mount } from "./games/play.js";
 import { cpsPalette } from "./games/cps.js";
 let unmount;
-import { stories, vocab } from "./stories.js?v=2";
-import { cabinet, logo } from "./machines.js?v=2";
+import { stories, vocab } from "./stories.js?v=3";
+import { cabinet, logo } from "./machines.js?v=3";
 import { CONSOLES, applyPalette } from "./consoles.js";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
@@ -60,11 +61,16 @@ updateAudio(false);
 const title = (tag, text, sub) =>
   `<div class="intro"><span class="pixel">${tag}</span><h1>${text}</h1><p>${sub}</p></div>`;
 function floor() {
-  app.innerHTML = `<section class="floor"><h1 class="logo"><i></i>${logo()}<i></i></h1>
+  app.innerHTML = `<section class="floor featured"><h1 class="logo"><i></i>${logo()}<i></i></h1>
  <p class="tag">Play a game. Watch a story. Remix the source.</p>
- <div class="row">${stories.map(cabinet).join("")}</div>
+ <div class="row">${stories.slice(0, 3).map(cabinet).join("")}</div>
  <div class="hint"><kbd>←</kbd><kbd>→</kbd> Select cabinet <span></span><kbd>Enter</kbd> Open cabinet</div>
- </section>`;
+ <button class="more">5 more cabinets ↓</button></section>
+ <section class="archive"><h2>The original five</h2><div class="row">${stories.slice(3).map(cabinet).join("")}</div></section>`;
+  $(".more").onclick = () => {
+    all(".cab")[3].focus({ preventScroll: true });
+    $(".archive").scrollIntoView();
+  };
   if (played.size >= 3)
     app.insertAdjacentHTML(
       "beforeend",
@@ -144,10 +150,12 @@ function playable(f) {
  <div><span class="pixel">${f.genre} · Playable</span><h1>${f.title}</h1>
  <p class="lead">${f.hook}</p>
  ${
-   race
-     ? `<p>Press Start, then use <b>← →</b> or tap the steering buttons to move one lane. Follow the lane cue at the top. Each cell reaches your car two seconds after the previous one.</p>
+   f.live
+     ? '<p id="instructions"></p>'
+     : race
+       ? `<p>Press Start, then use <b>← →</b> or tap the steering buttons to move one lane. Follow the lane cue at the top. Each cell reaches your car two seconds after the previous one.</p>
  <p>Collect five before the 16-second timer expires. A perfect run collects all seven.</p>`
-     : `<p>Clear the owl’s curse before Mira runs out of HP. Pick a move or press its number. The owl replies after each move.</p>
+       : `<p>Clear the owl’s curse before Mira runs out of HP. Pick a move or press its number. The owl replies after each move.</p>
  <p><b>1 · Spark</b> removes 4 curse points.<br><b>2 · Guard</b> blocks one hit and charges your next Spark to 8.<br><b>3 · Herb</b> restores up to 8 HP once.</p>`
  }
  <a class="cta" href="#${f.id}">Watch the short & learn →</a> ${download(f)}
@@ -156,7 +164,11 @@ function playable(f) {
   const board = $(".board");
   import("./games/" + f.id + ".mjs")
     .then((game) => {
-      if (board.isConnected) unmount = mount(board, game, race, ping);
+      if (!board.isConnected) return;
+      if (f.live) {
+        $("#instructions").textContent = game.instructions;
+        unmount = mountLive(board, game, ping);
+      } else unmount = mount(board, game, race, ping);
     })
     .catch(() => {
       if (board.isConnected)
@@ -176,7 +188,7 @@ function story(f) {
  <output></output><button id="inspect">Play from here</button>
  </details></div>
  <div><span class="pixel">${f.genre}</span><h1>${name}</h1><p class="lead">${f.hook}</p>
- ${f.game ? `<a class="cta" href="#play-${f.id}">Play game →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
+ ${f.game ? `<a class="cta" href="#play-${f.id}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
  <p class="credit">Music · ${music(f)}<br>Excerpt mixed with AnimSpec chip effects.</p></div></div>
  <div class="columns"><article id="transcript"><h2>Story</h2><p>Select a moment to play from there.</p>
  ${f.beats.map(([t, h, p]) => `<button class="beat" data-t="${t}"><time>00:${String(t).padStart(2, "0")}</time><span><b>${h}</b>${p}</span></button>`).join("")}</article>
@@ -359,6 +371,9 @@ function studio(f) {
    Genre: [
      "Fantasy RPG",
      "Turn-based RPG",
+     "Beat ’em up",
+     "Platformer",
+     "Demoscene",
      "Fighting",
      "Adventure",
      "Racing",
@@ -390,6 +405,9 @@ function studio(f) {
       save: "SNES",
       round: "Genesis",
       home: "Game Boy",
+      metro: "CPS-1 study",
+      sky: "SNES",
+      midnight: "DOS",
       bloom: "CPS-1 study",
       relay: "SNES",
     }[f.id];
@@ -399,6 +417,10 @@ function studio(f) {
       new FormData(form),
     );
     const hint = {
+      "Beat ’em up": "an attack warning, a short guard pose and visible recoil",
+      Platformer: "a rooftop route, a readable jump arc and a delivery",
+      Demoscene:
+        "a sequence of plasma, gridhorizon and tunnel with one repeating motif",
       "Turn-based RPG":
         "a readable action menu, a visible enemy intent and a turn order",
       Fighting: "alternate poses and a health display",
@@ -435,7 +457,7 @@ function saveText(text) {
 }
 function guide() {
   app.innerHTML = `<section class="page">${title("Field guide", "From pixels to film", "Choose a lesson, change one detail, then render your own cut.")}
- ${stories.map((f) => `<article class="lesson ${f.id}"><a href="#${f.id}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="#${f.id}">Watch & learn →</a>${f.game ? ` · <a href="#play-${f.id}">Play game →</a>` : ""}</div>${download(f)}</article>`).join("")}
+ ${stories.map((f) => `<article class="lesson ${f.id}"><a href="#${f.id}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="#${f.id}">Watch & learn →</a>${f.game ? ` · <a href="#play-${f.id}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a>` : ""}</div>${download(f)}</article>`).join("")}
  <article><h2>Render your remix</h2>
  <p>On macOS or Linux, install <a href="https://nodejs.org/">Node.js 22+</a> with npm and <a href="https://ffmpeg.org/download.html">FFmpeg with ffprobe</a>. Extract one project ZIP and open a terminal in the folder containing package.json.</p><pre>node -v
 ffmpeg -version
@@ -461,7 +483,7 @@ function homebrew() {
  <label>Your pitch<textarea id="idea" rows="3" placeholder="A tiny lighthouse guides a lost spaceship home."></textarea></label>
  <h3>Ready to share?</h3>
  ${list.map((l) => `<label class="check"><input type="checkbox">${l}</label>`).join("")}
- <p><a href="${repo}/blob/main/CONTRIBUTING.md">Submission guide ↗</a></p>
+ <p><a href="${repo}/blob/main/CONTRIBUTING.md">Submission guide ↗</a></p><p>Want a smaller first project? <a href="https://github.com/Animspec/arcade/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">Browse good first issues ↗</a></p>
  <a class="cta" href="${repo}/issues/new?title=Cabinet%20proposal%20-%20">Open a GitHub proposal ↗</a>
  <p>GitHub proposals are public. Leave out personal information. You can share privately with your teacher instead.</p></article>
  <article><h2>Optional AI help</h2><p>The prompt uses your checklist. No files or details are sent automatically.</p><label class="check"><input type="checkbox" id="include">Include my pitch</label>
@@ -481,7 +503,7 @@ My checks are self-reported. If I have a project, suggest one action per gap. Ne
   $("#save").onclick = () => saveText(out.value);
 }
 function credits() {
-  app.innerHTML = `<section class="page">${back}${title("Arcade", "Credits & licenses", "Five original animated shorts by AnimSpec Arcade.")}
+  app.innerHTML = `<section class="page">${back}${title("Arcade", "Credits & licenses", "Eight original animated shorts by AnimSpec Arcade.")}
  <article><h2>Sound</h2>${stories.map((f) => "<p>" + f.title + " · " + music(f) + "</p>").join("")}<p>Tracks from incompetech.com were excerpted, faded, normalized and mixed with effects from the AnimSpec chip synthesizer.</p>
  <h2>Art & code</h2><p>Original pixel scenes, cabinet designs and source under <a href="${repo}/blob/main/LICENSE">Apache 2.0</a>. Animation kit and console rules from <a href="https://github.com/Animspec/animspec-skills">AnimSpec Skills</a>. Primitive examples from <a href="https://github.com/Animspec/animspec">AnimSpec</a>. Console names identify artistic references.</p>
  <p>Fonts under the SIL Open Font License · <a href="fonts/space-license.txt">Space Grotesk</a>, <a href="fonts/press-start-2p-license.txt">Press Start 2P</a> and <a href="fonts/silkscreen-license.txt">Silkscreen</a>.</p></article></section>`;
@@ -522,7 +544,7 @@ function route() {
   document.title =
     (film?.title || $("main h1")?.textContent || "Arcade floor") +
     " · AnimSpec Arcade";
-  window.scrollTo(0, 0);
+  if (!document.activeElement?.matches(".cab")) window.scrollTo(0, 0);
   if (!$(".floor")) app.focus({ preventScroll: true });
 }
 window.addEventListener("hashchange", route);

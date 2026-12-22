@@ -22,6 +22,9 @@ export function logo() {
  <use href="#face" fill="url(#title)"/></svg>`;
 }
 const themes = {
+  metro: ["#ffb490", "#ff4467", "#9d2256", "#421538", "#ff8e85"],
+  sky: ["#ceffff", "#31d9ff", "#186dbc", "#112b62", "#6ef6ff"],
+  midnight: ["#f6baff", "#a85aff", "#45228a", "#280b52", "#dd8bff"],
   bloom: ["#ffadff", "#c953ff", "#752f9d", "#331853", "#ecadff"],
   relay: ["#fff482", "#ff9945", "#a54824", "#4d1d29", "#ffde4a"],
   save: ["#7daaff", "#3d62ff", "#242289", "#101442", "#a8eeff"],
@@ -65,6 +68,11 @@ function machine(id) {
  </svg>`;
 }
 const decor = {
+  metro:
+    '<path fill="#ff606b" d="M1 5h24v15l-12 11L1 20Z"/><path fill="#ffe28f" d="M5 9h16v4H5zm4 7h8v4H9z"/>',
+  sky: '<path fill="#ffc346" d="M0 8H26V26H0Z"/><path stroke="#f06b34" stroke-width="3" fill="#fffac4" d="M0 8L13 19L26 8"/>',
+  midnight:
+    '<path fill="#fff794" d="M13 0l3 12 10 5-10 4-3 13-3-13-10-4 10-5Z"/>',
   bloom:
     '<path fill="#f563ff" d="M13 1L24 15L13 32L2 15Z"/><path fill="#fffabb" d="M13 5L12 15H5ZM13 15H21L13 27Z"/>',
   relay:
@@ -76,10 +84,10 @@ const decor = {
 };
 export function cabinet(f) {
   const icon = '<svg viewBox="0 0 26 34">' + decor[f.id] + "</svg>";
-  return `<a class="cab ${f.id}" href="#${f.game ? "play-" : ""}${f.id}" aria-label="Play ${f.game ? "game" : "story"} — ${f.title}">
+  return `<a class="cab ${f.id}" href="#${f.game ? "play-" : ""}${f.id}" aria-label="${f.id === "midnight" ? "Mix demo" : f.game ? "Play game" : "Play story"} — ${f.title}">
  ${machine(f.id)}
  <div class="marquee">${icon}<strong>${f.title}</strong>${icon}</div>
  <div class="display"><img width="240" height="160" alt="" src="films/${f.id}.png"><video playsinline muted loop preload="none" aria-hidden="true" poster="films/${f.id}.png" src="films/${f.id}.mp4"></video></div>
- <span class="genre">${f.genre}</span><span class="start"><b aria-hidden="true"></b> Play ${f.game ? "game" : "story"}</span>
+ <span class="genre">${f.genre}</span><span class="start"><b aria-hidden="true"></b> ${f.id === "midnight" ? "Mix demo" : f.game ? "Play game" : "Play story"}</span>
  </a>`;
 }

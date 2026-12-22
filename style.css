@@ -1007,3 +1007,98 @@ label {
     background-color: #080719;
   }
 }
+.metro {
+  --color: #ff938b;
+  --glow: #fc3864;
+  --deep: #621339;
+  --lit: #ffefb0;
+}
+.sky {
+  --color: #74e7ff;
+  --glow: #0096ff;
+  --deep: #113872;
+  --lit: #ebffff;
+}
+.midnight {
+  --color: #deaeff;
+  --glow: #a64cff;
+  --deep: #341157;
+  --lit: #fff798;
+}
+.featured .marquee strong {
+  max-width: 51cqw;
+  font-size: 5.2cqw;
+  line-height: 1.32;
+}
+.metro .marquee strong {
+  transform: skew(-9deg);
+}
+.archive {
+  text-align: center;
+  padding: 44px 0 58px;
+  background: linear-gradient(#0b0820, #221649, #09071a);
+}
+.archive h2 {
+  font:
+    clamp(14px, 2vw, 22px) Press,
+    monospace;
+  text-transform: uppercase;
+  color: #ffe577;
+  margin: 0 0 40px;
+}
+.more {
+  margin: 20px auto 0;
+  background: #0d0a23db;
+  color: var(--cyan);
+  font-size: 14px;
+}
+@media (min-width: 1100px) {
+  .featured .cab {
+    width: min(27vw, 35vh, 350px);
+  }
+  .featured .row {
+    gap: 3.5vw;
+  }
+  .featured .hint {
+    margin-top: 3.5vh;
+  }
+  .featured:before {
+    background-size: 100% 100%;
+  }
+}
+.controls.pad button {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.metro .controls {
+  grid-template-columns: repeat(4, 1fr);
+}
+.mix {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 16px;
+}
+.mix label {
+  flex: 1;
+  margin: 0;
+}
+.mix select {
+  padding: 8px;
+}
+.controls [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--color);
+}
+.pause {
+  margin: 8px 10px 0 0;
+  font-size: 14px;
+}
+@media (max-width: 480px) {
+  .playroom .controls {
+    gap: 6px;
+  }
+  .playroom .controls button {
+    font-size: 13px;
+  }
+}

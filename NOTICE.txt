@@ -22,3 +22,8 @@ Each selection was trimmed, re-encoded, normalized, faded and mixed with sound e
 
 Rune Bloom uses a different excerpt from Dream Culture. Neon Relay uses a different excerpt from Digital Lemonade. The same CC BY 4.0 credits, URLs and editing notes above apply.
 public/games/kit/tiles-lib.mjs is a browser subset of the vendored AnimSpec Pixel Sprite code. Node-only helpers and unused drawing functions were removed. The palette experiment in public/games/cps.js is an original demonstration based on the CPS-1 color format. It is not a hardware emulator. Technical reference https://github.com/mamedev/mame/blob/master/src/mame/capcom/cps1_v.cpp#L2608-L2635
+
+Metro Justice uses Digital Lemonade and After Midnight uses Fluidscape under the same terms and editing notes above.
+Skybound Courier — Inspired by Kevin MacLeod, excerpt edited as above, CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022
+After Midnight uses the plasma, gridhorizon and tunnel drawing methods from AnimSpec 1.1.1 (Apache-2.0). The generated browser module adapts the canvas factory and helpers for this scene's grayscale inputs.
