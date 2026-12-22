@@ -32,3 +32,4 @@ for id in "$@"; do
   fi
   (cd "$dir" && zip -q -r -FS "../../../../public/kits/$id.zip" .)
 done
+node ../tools/version-site.mjs

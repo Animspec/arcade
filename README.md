@@ -2,7 +2,7 @@
 
 [Enter the arcade](https://animspec.github.io/arcade/) · [Workshop](https://animspec.github.io/arcade/#workshop) · [Render guide](https://animspec.github.io/arcade/#guide) · [Contribute](CONTRIBUTING.md)
 
-Eight original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Four cabinets are playable games and After Midnight lets you mix effects live. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
+Eight original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Use “5 more cabinets” to show or hide the second row. Four cabinets are playable games and After Midnight lets you mix effects live. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
 
 | Film | Try it | Project |
 | --- | --- | --- |
@@ -49,6 +49,8 @@ node --test studio/test.mjs
 ```
 
 The scene modules use the AnimSpec Pixel Sprite kit. The renderer pins the sheet digest, validates the AnimSpec 1.1.1 image layer, renders at 24 fps, checks sampled frames twice and runs a flash screen. A pass is not a certification. Tests also check packaged specs, vocabulary examples, media tracks and attribution.
+
+After editing any site module or CSS, run `node tools/version-site.mjs` before testing. The packaging command runs it automatically. The import map gives the floor, routes and game modules a common content-based cache key.
 
 The gh-pages branch serves the public tree. When publishing a new version, verify the site locally and publish that tree only. Keep the main branch for source, tests and licenses.
 

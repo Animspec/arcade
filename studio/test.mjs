@@ -34,6 +34,8 @@ for (const { id, beats, isrc } of stories)
       spec.assets.reel.sha256,
     );
     const layer = spec.layers[0];
+    assert.equal(layer.frames, 216);
+    assert.equal(layer.fps, 12);
     assert.equal(layer.frames / layer.fps, 18);
     assert.ok(
       beats.every(([t], i) => t >= 0 && t < 18 && (!i || beats[i - 1][0] < t)),
@@ -57,7 +59,10 @@ for (const { id, beats, isrc } of stories)
     assert.ok(info.streams.some((s) => s.codec_name === "aac"));
     assert.ok(
       info.streams.some(
-        (s) => s.codec_name === "h264" && Number(s.nb_frames) === 432,
+        (s) =>
+          s.codec_name === "h264" &&
+          s.avg_frame_rate === "24/1" &&
+          Number(s.nb_frames) === layer.frames * 2,
       ),
     );
     assert.ok((await checkFlash(film)).pass);
@@ -154,4 +159,38 @@ test("Three effects and three palettes give nine distinct, repeatable frames", (
       seen.add(a);
     }
   assert.equal(seen.size, 9);
+});
+
+import { cabinet } from "../public/machines.js";
+
+test("The floor has unique names, valid destinations and matching marquees", async () => {
+  const routes = new Set(),
+    names = new Set();
+  for (const f of stories) {
+    assert.match(f.id, /^[a-z]+(?:-[a-z]+)*$/);
+    assert.ok(!names.has(f.title), f.title);
+    names.add(f.title);
+    assert.equal(f.filmHref, "#" + f.id);
+    assert.equal(f.href, f.game ? "#play-" + f.id : f.filmHref);
+    for (const href of new Set([f.filmHref, f.href])) {
+      assert.ok(!routes.has(href), href);
+      routes.add(href);
+    }
+    const html = cabinet(f);
+    assert.ok(html.includes('href="' + f.href + '"'));
+    assert.ok(html.includes("<strong>" + f.title + "</strong>"));
+    assert.ok(html.includes('src="films/' + f.id + '.png"'));
+    assert.ok(readFileSync(path("films/" + f.id + ".png")).length);
+    if (f.game) {
+      const game = await import("./" + f.id + ".mjs");
+      if (game.title) assert.equal(game.title, f.title);
+      assert.ok(readFileSync(path("games/" + f.id + ".mjs")).length);
+    }
+  }
+});
+test("The site import map and cache keys match the deployed code", () => {
+  execFileSync(process.execPath, [
+    path("../tools/version-site.mjs"),
+    "--check",
+  ]);
 });
