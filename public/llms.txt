@@ -19,4 +19,11 @@
 
 Ask about an original hero and a change in their world. Offer distinct silhouettes and a three-beat storyboard. Keep the creator in charge. Ask about audio and permissions. Use animspec-pixel-sprite for stage art and animspec-game-trailer for palette rules and timing. In the vocabulary selector choose arcade for sprite or retro for gridhorizon, plasma and tunnel. Name contributed layers such as image explicitly.
 
-Download kits/save.zip, kits/round.zip or kits/home.zip relative to the site root. After inspecting the code, run npm ci and npm start in one extracted project on Node 22+ with ffmpeg and ffprobe. The host builds a 216-cell sheet, validates the image spec and renders 18 seconds at 24 fps. Repeat checks compare raw drawings. Never report an unperformed check or describe flash screening as certification. Keep the Kevin MacLeod attribution, change notice and CC BY 4.0 link for music excerpts. Do not publish a user's work without permission.
+Download kits/save.zip, kits/round.zip, kits/home.zip, kits/bloom.zip or kits/relay.zip relative to the site root. After inspecting the code, run npm ci and npm start in one extracted project on Node 22+ with ffmpeg and ffprobe. The host builds a 216-cell sheet, validates the image spec and renders 18 seconds at 24 fps. Repeat checks compare raw drawings. Never report an unperformed check or describe flash screening as certification. Keep the Kevin MacLeod attribution, change notice and CC BY 4.0 link for music excerpts. Do not publish a user's work without permission.
+
+## Playable cabinets
+- [Rune Bloom](https://animspec.github.io/arcade/#play-bloom) — turn-based RPG with visible enemy intent, timed showcase at #bloom, archive kits/bloom.zip
+- [Neon Relay](https://animspec.github.io/arcade/#play-relay) — steer through three lanes on a Mode 7 road, timed showcase at #relay, archive kits/relay.zip
+- [CPS-1 palette study](https://animspec.github.io/arcade/#cps) — a custom RGB444 and 4-bit brightness demonstration with one shared brightness level. The trailer skill has no native CPS selector.
+
+To remix either new cabinet, edit the turn choices or lanes in the scene module. The playable version takes browser input and draws with the Pixel Sprite kit. The separate deterministic film uses scripted moves, an AnimSpec image layer and FFmpeg. The archives include a play directory for a local HTTP server.

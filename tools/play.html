@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnimSpec Arcade</title>
+<style>
+body{color:#fff;background:#120f28;max-width:650px;margin:auto;padding:20px;font:18px system-ui}canvas{width:100%;image-rendering:pixelated}button{padding:13px 16px;margin:8px 4px;color:#191332;background:#81ebef;border:none;border-radius:4px;cursor:pointer;font:inherit}button:disabled{opacity:.5}output{display:block}
+</style>
+<h1>AnimSpec Arcade</h1><p></p>
+<main><canvas width="240" height="160"></canvas><div class="controls"></div><output aria-live="polite"></output><button class="reset">Restart</button></main>
+<script type="module">
+import * as game from './ID_HERE.mjs'
+import {mount} from './play.js'
+const race='ID_HERE'==='relay'
+document.querySelector('h1').textContent=race?'Neon Relay':'Rune Bloom'
+document.querySelector('p').textContent=race?'Press Start. Move left or right with the arrows. Catch five of seven cells.':'Lift the curse before Mira runs out of HP. Spark deals 4, Guard blocks one hit and doubles the next Spark. Herb restores up to 8 HP once.'
+mount(document.querySelector('main'),game,race)
+</script>
+</html>

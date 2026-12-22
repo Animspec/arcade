@@ -68,3 +68,42 @@ for (const { id, beats, isrc } of stories)
     ]);
     assert.deepEqual(JSON.parse(packed), spec);
   });
+import * as rpg from "./bloom.mjs";
+import * as race from "./relay.mjs";
+import { cpsPalette } from "../public/games/cps.js";
+test("Battle choices change the outcome and the herb is single use", () => {
+  const play = (moves) => moves.reduce(rpg.choose, rpg.start());
+  assert.equal(play(["Spark", "Spark"]).hp, 0);
+  const win = play(["Spark", "Guard", "Spark", "Guard", "Spark"]);
+  assert.equal(win.curse, 0);
+  assert.equal(win.hp, 6);
+  assert.equal(rpg.choose(win, "Spark"), win);
+  const healed = play(["Spark", "Guard", "Herb"]);
+  assert.equal(healed.hp, 9);
+  assert.equal(rpg.choose(healed, "Herb"), healed);
+});
+test("Race checks each crossing once, including a late frame", () => {
+  let state = race.start();
+  race.route.forEach((lane, i) => {
+    state = race.steer(state, lane - state.lane);
+    state = race.advance(state, race.deadline(i));
+    assert.equal(state.score, i + 1);
+    assert.deepEqual(race.advance(state, race.deadline(i)), state);
+  });
+  assert.equal(state.score, 7);
+  assert.ok(race.advance(race.start(), race.finish).score < race.target);
+  assert.equal(race.steer(race.start(), 9).lane, 1);
+});
+test("CPS-1 study quantizes RGB and preserves alpha", () => {
+  const sample = () => new Uint8ClampedArray([255, 31, 0, 129]);
+  assert.deepEqual([...cpsPalette(sample(), 15)], [255, 34, 0, 129]);
+  assert.deepEqual([...cpsPalette(sample(), 0)], [85, 11, 0, 129]);
+});
+test("Browser kit draws the same artwork as the Node scenes", async () => {
+  for (const game of ["bloom", "relay"]) {
+    const browser = await import("../public/games/" + game + ".mjs");
+    const node = await import("./" + game + ".mjs");
+    for (const t of [0, 2.25, 8, 16.75])
+      assert.equal(digest(browser.frame(t).d), digest(node.frame(t).d));
+  }
+});

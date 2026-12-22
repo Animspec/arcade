@@ -1,5 +1,101 @@
 export const stories = [
   {
+    id: "bloom",
+    game: true,
+    title: "Rune Bloom",
+    genre: "Turn-based RPG",
+    track: "Dream Culture",
+    isrc: "USUAN1300046",
+    hook: "Mira must free a forest owl from a curse. The owl warns her before every attack.",
+    lesson: "Let the player see the next hit",
+    tech: "Plan a turn",
+    beats: [
+      [
+        0,
+        "Read the room",
+        "Mira has 12 HP. The owl carries 20 curse points. A 3-point attack is coming.",
+      ],
+      [
+        2,
+        "Use Spark",
+        "The curse falls to 16. Mira takes 3 damage. The next hit would cost 10 HP.",
+      ],
+      [
+        5,
+        "Guard the heavy hit",
+        "A ring of light blocks all 10 points and charges Spark.",
+      ],
+      [
+        8,
+        "Answer with a stronger spell",
+        "A charged Spark removes 8 curse points. Mira takes 3 damage.",
+      ],
+      [
+        11,
+        "Guard again",
+        "The second heavy hit meets a shield. Mira is ready for the last turn.",
+      ],
+      [
+        14,
+        "Restore the guardian",
+        "The last Spark lifts the curse. The owl changes color as the grove wakes up.",
+      ],
+    ],
+    code: "const threat = a => a.turn % 2 ? 3 : 10",
+    explain:
+      "Odd turns bring a small hit. Even turns bring a heavy one. The game shows the threat before you move. The film chooses moves at fixed times. Both call the same choose function, so try the film’s moves yourself.",
+    challenge:
+      "Change the heavy hit from 10 to 6. Can you win using the herb instead of a second guard?",
+  },
+  {
+    id: "relay",
+    game: true,
+    title: "Neon Relay",
+    genre: "Racing",
+    track: "Digital Lemonade",
+    isrc: "USUAN1700010",
+    hook: "Race the blackout. One car, three lanes and sixteen seconds to bring a coastal city back online.",
+    lesson: "Make a flat road feel deep",
+    tech: "Drive a Mode 7 road",
+    beats: [
+      [
+        0,
+        "Follow the sunset",
+        "A courier heads toward the skyline. The first cell approaches in the left lane.",
+      ],
+      [
+        2,
+        "Build momentum",
+        "The car catches a cell on the left, then crosses to the right for another.",
+      ],
+      [
+        6,
+        "Miss a turn",
+        "The car stays on the right. The center cell slips past.",
+      ],
+      [
+        8,
+        "Recover",
+        "The driver swings left, right and back to the center to reach five cells.",
+      ],
+      [
+        14,
+        "Go for a bonus",
+        "The last cell is on the right. The driver catches it before time runs out.",
+      ],
+      [
+        16,
+        "Bring the lights back",
+        "The city is online. The courier has delivered six of seven cells.",
+      ],
+    ],
+    code: "const depth = height * 80 / (row - horizon)",
+    explain:
+      "The Pixel Sprite kit’s mode7 function samples a flat map one row at a time. The horizon is at row 60. With a 160-pixel screen, half its height is 80. Rows closer to the horizon sample farther down the road. The power cells use that same projection.",
+    challenge:
+      "Change the route array in relay.mjs. Use -1 for left, 0 for center and 1 for right. Can you make a slalom with no repeated lane?",
+  },
+  {
     id: "save",
     title: "The Last Save",
     genre: "Fantasy RPG",
@@ -125,7 +221,7 @@ export const vocab = [
   [
     "image",
     "Play a sprite sheet",
-    "All three shorts use this layer to read 216 drawings. The reel asset must be declared and supplied.",
+    "All five shorts use this layer to read 216 drawings. The reel asset must be declared and supplied.",
     '{"type":"image","asset":"reel","sheetCols":18,"sheetRows":12,"frames":216,"fps":12,"loop":"once","smoothing":"nearest"}',
   ],
   [

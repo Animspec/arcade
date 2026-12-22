@@ -15,6 +15,32 @@ import { sfx, RATE, wav } from "./kit/chip.mjs";
 import { W as width, H as height } from "./art.mjs";
 
 const projects = {
+  bloom: [
+    "Dream Culture",
+    "USUAN1300046",
+    30,
+    [
+      [2, "turn"],
+      [5, "select"],
+      [8, "turn"],
+      [11, "select"],
+      [14, "sparkle"],
+    ],
+  ],
+  relay: [
+    "Digital Lemonade",
+    "USUAN1700010",
+    20,
+    [
+      [2, "coin"],
+      [4, "coin"],
+      [8, "coin"],
+      [10, "coin"],
+      [12, "coin"],
+      [14, "coin"],
+      [16, "match"],
+    ],
+  ],
   save: [
     "Dream Culture",
     "USUAN1300046",
@@ -56,7 +82,7 @@ const projects = {
 };
 const id =
   process.argv[2] || Object.keys(projects).find((k) => existsSync(k + ".mjs"));
-if (!Object.hasOwn(projects, id)) throw Error("Choose save, round or home");
+if (!Object.hasOwn(projects, id)) throw Error("Choose a valid scene ID");
 const [music, isrc, poster, cues] = projects[id];
 const { frame } = await import("./" + id + ".mjs");
 const hash = (b) => createHash("sha256").update(b).digest("hex");
