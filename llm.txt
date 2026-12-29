@@ -40,3 +40,14 @@ To remix an interactive cabinet, edit its scene module. The playable version tak
 - [The Tide Machine](https://animspec.github.io/arcade/#the-tide-machine) turns a pinball record into a choice. Follow the wrench at 00:13 and the cursor at 00:37.
 
 These scripted films have separate Workshop players, English sound captions and original instrumental scores. See the [Director exercises](https://animspec.github.io/video-director/#watch-sunwake) and [animspec-world](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-world). The software licenses do not grant separate rights to the scores.
+
+## Enhanced editions
+
+Watch the film or choose Play game. The original lessons and source kits stay at their classic routes.
+
+- [Final Round](https://animspec.github.io/arcade/enhanced/#round) — time three exchanges, then choose an ending.
+- [Skybound Courier](https://animspec.github.io/arcade/enhanced/#sky) — track Pip’s takeoff, flight and landing.
+- [Metro Justice](https://animspec.github.io/arcade/enhanced/#metro) — spot a windup and interrupt the ticket bots.
+- [Rune Bloom](https://animspec.github.io/arcade/enhanced/#bloom) — distinguish spell release from impact.
+
+Append /play to the fragment to start the game. See studio/enhanced for 34 original Forge clips, a shared 30 Hz simulation, 24 fps AnimSpec films and the single-file build.
