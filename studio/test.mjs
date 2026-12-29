@@ -254,3 +254,27 @@ for (const [name, frames, width, height] of [
     assert.equal(video.height, height);
     assert.ok((await checkFlash(film)).pass);
   });
+
+import { shorts } from "../public/forge.js";
+
+test("Forge shorts have distinct routes, working media and timed scene links", () => {
+  const routes = new Set(stories.flatMap(f => [f.href, f.filmHref]));
+  for (const {id,format,beats} of shorts) {
+    assert(!routes.has("#"+id));
+    routes.add("#"+id);
+    const base = path("films/"+id);
+    const info = JSON.parse(execFileSync("ffprobe", [
+      "-v","error","-show_streams","-of","json",base+".mp4"
+    ]));
+    const video = info.streams.find(s => s.codec_type === "video");
+    assert.equal(video.nb_frames,"1440");
+    assert.equal(video.avg_frame_rate,"24/1");
+    const [w,h] = format.split("/").map(Number);
+    assert.equal(video.width*h,video.height*w);
+    assert(info.streams.some(s => s.codec_type === "audio" && s.channels === 2));
+    assert.equal(readFileSync(base+".webp").toString("ascii",8,12),"WEBP");
+    assert(readFileSync(base+".vtt","utf8").startsWith("WEBVTT"));
+    assert.equal(beats[0][0],0);
+    beats.forEach(([time],i) => assert(time < 60 && (!i || time > beats[i-1][0])));
+  }
+});

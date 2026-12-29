@@ -19,6 +19,13 @@ Eight original animated shorts teach retro storytelling. Pick a cabinet with the
 
 The player lets you jump to a story beat or inspect an individual drawing. The console lab applies five palette rules to the same artwork at its original resolution. It does not emulate hardware. The vocabulary examples demonstrate individual layers and offer copyable starter JSON. Story Studio and Homebrew only assemble text locally. No model, account or API key is required.
 
+## One-minute Forge films
+
+- [Sunwake](https://animspec.github.io/arcade/#sunwake) follows Pip from a moonlit village to a dragon’s shrine. Study the camera path at 00:10 and the handoff at 00:40.
+- [The Tide Machine](https://animspec.github.io/arcade/#the-tide-machine) turns a pinball record into a choice. Follow the wrench at 00:13 and the cursor at 00:37.
+
+These scripted films have separate Workshop players, English sound captions and original instrumental scores. See the [Director exercises](https://animspec.github.io/video-director/#watch-sunwake) and [animspec-world](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-world). The software licenses do not grant separate rights to the scores.
+
 ## Run locally
 
 Choose a static server with HTTP range support so the story buttons can seek inside a movie. From the project root with Node.js 22.12 or newer, run the following command.

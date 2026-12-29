@@ -1,4 +1,4 @@
-import { studioStudy } from "./forge.js";
+import { studioStudy, shorts, shortLinks, showShort } from "./forge.js";
 import { mountLive } from "./games/live.js";
 import { mount } from "./games/play.js";
 import { cpsPalette } from "./games/cps.js";
@@ -90,7 +90,7 @@ function floor() {
   };
   app.insertAdjacentHTML(
     "beforeend",
-    '<a class="forge-link" href="#forge">Workshop · Watch Pip and the Last Light →</a>',
+    `<div class="forge-link">Forge shorts · ${shortLinks} · <a href="#forge">Pip and the Last Light</a></div>`,
   );
   if (played.size >= 3)
     app.insertAdjacentHTML(
@@ -301,6 +301,7 @@ const tools = [
   ["vocab", "Vocabulary"],
   ["prompt", "Story studio"],
   ["forge", "Pip × Sprite Forge"],
+  ...shorts.map((f) => [f.id, f.title]),
 ];
 function workshop(key, param) {
   app.innerHTML = `<section class="page">${title("Creator tools", "Workshop", "Try a palette, inspect a layer, or plan your own short.")}
@@ -483,7 +484,8 @@ function saveText(text) {
 }
 function guide() {
   app.innerHTML = `<section class="page">${title("Field guide", "From pixels to film", "Choose a lesson, change one detail, then render your own cut.")}
- <a class="forge-link" href="#forge">New study · Compare two cuts of Pip and the Last Light →</a>
+ <a class="forge-link" href="#forge">Compare two cuts of Pip and the Last Light →</a>
+ <div class="forge-link">One-minute films · ${shortLinks}</div>
  ${stories.map((f) => `<article class="lesson ${f.id}"><a href="${f.filmHref}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="${f.filmHref}">Watch & learn →</a>${f.game ? ` · <a href="${f.href}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a>` : ""}</div>${download(f)}</article>`).join("")}
  <article><h2>Render your remix</h2>
  <p>On macOS or Linux, install <a href="https://nodejs.org/">Node.js 22+</a> with npm and <a href="https://ffmpeg.org/download.html">FFmpeg with ffprobe</a>. Extract one project ZIP and open a terminal in the folder containing package.json.</p><pre>node -v
@@ -548,6 +550,7 @@ function route() {
   const game = stories.find((f) => f.game && location.hash === f.href);
   const hash = location.hash.slice(1),
     film = stories.find((f) => f.filmHref === location.hash);
+  const short = shorts.find((f) => f.id === hash);
   let section = film ? "floor" : hash || "floor";
   all("video").forEach((v) => {
     v.onvolumechange = v.onplaying = v.onerror = v.ontimeupdate = null;
@@ -560,6 +563,9 @@ function route() {
   } else if (film) {
     played.add(hash);
     story(film);
+  } else if (short) {
+    section = "workshop";
+    showShort(app, short, !audio, updateAudio);
   } else if (hash === "forge") {
     section = "workshop";
     studioStudy(app, repo);

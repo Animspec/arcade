@@ -30,3 +30,7 @@ After Midnight uses the plasma, gridhorizon and tunnel drawing methods from Anim
 
 Pip and the Last Light and the jump study use Agent Sprite Forge's unchanged forge-runtime.mjs (MIT). The source and download include the license and attribution.
 https://github.com/Animspec/arcade/blob/main/studio/forge/FORGE-LICENSE.txt
+
+Sunwake and The Tide Machine are original AnimSpec film studies. Pip comes from AnimSpec STEM Lab via the Arcade workshop. Both use Agent Sprite Forge by 0x0funky (MIT). Sunwake uses its runtime and adapts codeart2d terrain and parallax examples. The Tide Machine uses the optional AnimSpec Forge plugin. The instrumental scores were generated with OpenAI Sound for the films. The Tide Machine adds original synthesized effects. The software licenses do not separately license the films or their music.
+https://github.com/open-fighter-labs/agent-sprite-forge/tree/b04eff2879d7197150dc0cc62ced638d3f0ddeb8
+https://github.com/Animspec/forge

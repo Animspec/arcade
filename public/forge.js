@@ -45,6 +45,7 @@ export function studioStudy(app, repo) {
  <p>A winged courier drops a star into Pip’s hands. Follow the delivery from the first catch to the fireworks.</p>
  <a class="cta" download href="kits/pip-forge.zip">↓ Get both projects</a>
  <a class="code-link" href="${repo}/tree/main/studio/forge">View source ↗</a></div></div>
+ <div class="forge-link">Watch the one-minute films · ${shortLinks}</div>
  <article class="timing">
  <span class="pixel">Timing experiment</span><h2>Same drawings, two clocks</h2>
  <p>Both sides use AnimSpec. The left plays 55 poses at a steady rate. The right uses the hold times in Forge’s <code>animation.json</code>. We’ve fixed the camera on Pip’s feet so you can compare the poses.</p>
@@ -105,5 +106,131 @@ npm run night</pre>
       buttons[idx].setAttribute("aria-pressed", "false");
       note.textContent = initial;
     }
+  };
+}
+
+export const shorts = [
+  {
+    id: "sunwake",
+    title: "Sunwake",
+    format: "16/9",
+    genre: "Fantasy RPG",
+    hook: "A dragon took the sun. Pip sets out to steal it back, until a battle menu offers a second way forward.",
+    beats: [
+      [0, "The missing sun", "What does the village want Pip to do?"],
+      [
+        10,
+        "The lake road",
+        "Follow Pip’s feet through the bends. The camera follows the same route.",
+      ],
+      [
+        17,
+        "The broken span",
+        "Watch the distant sky slide more slowly than the bridge.",
+      ],
+      [
+        29,
+        "Strike or listen?",
+        "The cursor moves before we learn the guardian’s side of the story.",
+      ],
+      [
+        40,
+        "A gift of heat",
+        "Follow the spark from Pip’s hand to the egg. Which drawing starts the glow?",
+      ],
+    ],
+    technique:
+      "The original film reads Agent Sprite Forge’s runtime directly. The lake road gives Pip a route through the map. Three cues in the offering clip tell the scene when to draw, give and warm. AnimSpec layers the result.",
+    challenge:
+      "Sketch a different journey home. Reuse a landmark from the opening and change one thing that tells us the trip mattered.",
+  },
+  {
+    id: "the-tide-machine",
+    title: "The Tide Machine",
+    format: "4/3",
+    genre: "Pinball fable",
+    hook: "Clack is one night away from a pinball record. Then the silver ball asks him to lose.",
+    beats: [
+      [
+        0,
+        "Night shift",
+        "Look for the light on the pier. We’ll come back to it.",
+      ],
+      [
+        13,
+        "A wrench and a spring",
+        "Listen for the strike. The gate opens before the ball shoots up.",
+      ],
+      [
+        16,
+        "Keep it in play",
+        "Match the bumper lights to the impacts and the score.",
+      ],
+      [
+        26,
+        "The ball speaks",
+        "Watch for a tiny change that turns a prop into a character.",
+      ],
+      [
+        37,
+        "One more night?",
+        "How long does Clack hesitate before the cursor moves?",
+      ],
+      [
+        48,
+        "Back to the pier",
+        "Watch the waterline and the distance between the whales.",
+      ],
+    ],
+    technique:
+      "Nine clips play through the optional @animspec/forge plugin. Clack’s strike and release cues drive the gate and its sounds. The scene uses a scripted ball path to time every bumper, flash and point.",
+    challenge:
+      "Pick a game you know. What would make a player want to lose? Draw the moment a familiar rule changes meaning.",
+  },
+];
+
+export const shortLinks = shorts
+  .map((f) => `<a href="#${f.id}">${f.title}</a>`)
+  .join(" · ");
+
+export function showShort(app, film, muted, volumeChanged) {
+  const other = shorts.find((f) => f !== film);
+  const src = "films/" + film.id;
+  app.innerHTML = `<section class="page forge">
+  <a class="back" href="#workshop">← Workshop</a>
+  <div class="forge-cover">
+    <div><video id="movie" controls playsinline preload="metadata" class="player" style="aspect-ratio:${film.format}" aria-label="${film.title}" src="${src}.mp4" poster="${src}.webp">
+    <track kind="captions" label="English" srclang="en" src="${src}.vtt">
+    </video>
+    <div class="meta"><span>01:00 · 24 FPS · STEREO</span><a download href="${src}.mp4">Save MP4 ↓</a></div></div>
+    <div><span class="pixel">Forge shorts · ${film.genre}</span>
+    <h1>${film.title}</h1><p class="lead">${film.hook}</p>
+    <p>A scripted short with an original score. Turn on sound to listen.</p>
+    <a href="#${other.id}">Next film · ${other.title} →</a></div>
+  </div>
+  <div class="columns"><article><h2>Jump to a moment</h2>
+   ${film.beats.map(([sec, label, note]) => `<button class="beat" data-t="${sec}"><time>00:${String(sec).padStart(2, "0")}</time><span><b>${label}</b>${note}</span></button>`).join("")}</article>
+   <article><h2>How the shot works</h2><p>${film.technique}</p>
+   <p><a href="https://github.com/Animspec/forge#watch-the-films">Forge examples</a> · <a href="https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-world">World skill</a></p>
+   <h2>Try a new ending</h2><p>${film.challenge}</p>
+   <a href="https://animspec.github.io/video-director/#watch-${film.id}">Get the Director exercise</a>
+   <p>Original score generated with OpenAI Sound. <a href="NOTICE.txt">Credits &amp; reuse</a></p>
+   </article></div></section>`;
+  const video = app.querySelector("video"),
+    beats = [...app.querySelectorAll(".beat")];
+  video.muted = muted;
+  video.onvolumechange = () => volumeChanged(!video.muted && video.volume > 0);
+  beats.forEach(
+    (b) =>
+      (b.onclick = () => {
+        video.currentTime = Number(b.dataset.t);
+        video.play().catch(() => video.focus());
+        if (video.getBoundingClientRect().top < 0)
+          video.scrollIntoView({ block: "center" });
+      }),
+  );
+  video.ontimeupdate = () => {
+    const idx = film.beats.findLastIndex(([t]) => video.currentTime >= t);
+    beats.forEach((b, i) => b.classList.toggle("active", i === idx));
   };
 }
