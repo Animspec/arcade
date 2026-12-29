@@ -1,0 +1,91 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "wing",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      36.0,
+      68.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "8bba6339feb9146d9a37ff2e02350342b43e0d150b6444144cb6e6f071386a3a",
+      "bytes": 846,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "5445517e741ba5c347850fef23df915132b18946a4a6e8a7364d1057ec5a2994",
+      "bytes": 781,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "88244d9e4adba978098ccdd4c57b937ab7b678c0497f63c33616a92d7a2cd86c",
+      "bytes": 686,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "29edcd2d5564305573bd699ca59c42034f3365c39cc3f65fa157be220621a976",
+      "bytes": 810,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "bc59caab3092b3898a49215da91e5312f56f62882548be61879e8d9241afb122",
+      "bytes": 792,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "6c8a628f6ad440cbf096fc1c6d6328e8f51549476c1d29fffa518ab468a3f523",
+      "bytes": 689,
+      "role": "frame"
+    },
+    {
+      "path": "wing.json",
+      "sha256": "954e7d21085ce79b554c96ea85a821ba203fd4685af60e5ff221a559de214dda",
+      "bytes": 715,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "8a2f606240a65c6e35287308085eadbdf892c186591ce3735b3d11038ed003a6",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../source/wing",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 6,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "954e7d21085ce79b554c96ea85a821ba203fd4685af60e5ff221a559de214dda"
+  }
+}

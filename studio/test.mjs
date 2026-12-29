@@ -194,3 +194,63 @@ test("The site import map and cache keys match the deployed code", () => {
     "--check",
   ]);
 });
+
+test("Pip workshop kit matches the published cue sheet and source", () => {
+  function unpack(file) {
+    const bytes = execFileSync("unzip", [
+      "-p",
+      path("kits/pip-forge.zip"),
+      file,
+    ]);
+    assert.deepEqual(
+      bytes,
+      readFileSync(new URL("./forge/" + file, import.meta.url)),
+    );
+    return bytes;
+  }
+  const actor = JSON.parse(unpack("night/courier/animation.json"));
+  const { cues, count, rate } = JSON.parse(unpack("night/report.json"));
+  assert.equal(actor.frameCount, 55);
+  assert.equal(actor.durationSeconds * rate, count);
+  assert.equal(actor.events.length, 6);
+  for (const event of actor.events)
+    assert.equal(cues[event.name.slice("custom:".length)], event.atMs / 1000);
+  for (const name of [
+    "night/render.mjs",
+    "night/harbor.mjs",
+    "night/wing/animation.json",
+    "forge-runtime.mjs",
+    "FORGE-LICENSE.txt",
+  ])
+    unpack(name);
+});
+for (const [name, frames, width, height] of [
+  ["jump", 96, 960, 576],
+  ["light", 288, 1152, 648],
+  ["pair", 288, 1152, 400],
+])
+  test("Pip " + name + " has a poster and a silent 24 fps film", async () => {
+    const stem = path("films/pip-" + name);
+    const poster = readFileSync(stem + ".png");
+    assert.equal(poster.readUInt32BE(16), width);
+    assert.equal(poster.readUInt32BE(20), height);
+    const film = stem + ".mp4";
+    const { streams } = JSON.parse(
+      execFileSync("ffprobe", [
+        "-v",
+        "error",
+        "-show_streams",
+        "-of",
+        "json",
+        film,
+      ]),
+    );
+    assert.equal(streams.length, 1);
+    const [video] = streams;
+    assert.equal(video.codec_name, "h264");
+    assert.equal(video.avg_frame_rate, "24/1");
+    assert.equal(Number(video.nb_frames), frames);
+    assert.equal(video.width, width);
+    assert.equal(video.height, height);
+    assert.ok((await checkFlash(film)).pass);
+  });

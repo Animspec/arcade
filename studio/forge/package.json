@@ -1,0 +1,13 @@
+{
+  "name": "forge-animspec-study",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node render.mjs",
+    "night": "cd night && node render.mjs"
+  },
+  "dependencies": {
+    "animspec": "1.1.1",
+    "@napi-rs/canvas": "1.0.11"
+  }
+}

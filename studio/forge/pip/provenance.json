@@ -1,0 +1,145 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "pip",
+    "formats": [
+      "png",
+      "webm"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": "8/1",
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": [
+      255,
+      0,
+      255
+    ],
+    "keySource": "default",
+    "allowKeyResidue": false,
+    "crfWebm": 8,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      128.0,
+      368.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "9705b7c7f61ac8e3e72e502f7e3f2d3f63e4256468c3d32d049f9ce030e3dfff",
+      "bytes": 1221,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "9705b7c7f61ac8e3e72e502f7e3f2d3f63e4256468c3d32d049f9ce030e3dfff",
+      "bytes": 1221,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "9705b7c7f61ac8e3e72e502f7e3f2d3f63e4256468c3d32d049f9ce030e3dfff",
+      "bytes": 1221,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "278969f027141381e37a982aa33caee8ecbbc43c8094c871c8d717c1fc3a1ef1",
+      "bytes": 1192,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "2bef8cdf7055baf2bf38821ef5b7f4e4fb5ce13ca8761dff58cfd2614916d5b7",
+      "bytes": 1357,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "3a7db9f5e1253ed4b154de73e078d18784ac8375d2a0b63f94e525da640c0461",
+      "bytes": 1362,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "88e363b611a1ed4d86e1460da1b29e240aae3b30ae6d1cd48af5265f1448d22c",
+      "bytes": 1362,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "35c8baf94ed04067207a7f028f53cd2f74d6b04bdd317a5dc9896ee5ff81beca",
+      "bytes": 1363,
+      "role": "frame"
+    },
+    {
+      "path": "clean_008.png",
+      "sha256": "c6bf7a2c25b719d4b27ff9a69d1088662da42c645206af2a3d9e1e977faf97d2",
+      "bytes": 1364,
+      "role": "frame"
+    },
+    {
+      "path": "clean_009.png",
+      "sha256": "35c8baf94ed04067207a7f028f53cd2f74d6b04bdd317a5dc9896ee5ff81beca",
+      "bytes": 1363,
+      "role": "frame"
+    },
+    {
+      "path": "clean_010.png",
+      "sha256": "88e363b611a1ed4d86e1460da1b29e240aae3b30ae6d1cd48af5265f1448d22c",
+      "bytes": 1362,
+      "role": "frame"
+    },
+    {
+      "path": "clean_011.png",
+      "sha256": "3a7db9f5e1253ed4b154de73e078d18784ac8375d2a0b63f94e525da640c0461",
+      "bytes": 1362,
+      "role": "frame"
+    },
+    {
+      "path": "clean_012.png",
+      "sha256": "2bef8cdf7055baf2bf38821ef5b7f4e4fb5ce13ca8761dff58cfd2614916d5b7",
+      "bytes": 1357,
+      "role": "frame"
+    },
+    {
+      "path": "clean_013.png",
+      "sha256": "278969f027141381e37a982aa33caee8ecbbc43c8094c871c8d717c1fc3a1ef1",
+      "bytes": 1192,
+      "role": "frame"
+    },
+    {
+      "path": "clean_014.png",
+      "sha256": "9705b7c7f61ac8e3e72e502f7e3f2d3f63e4256468c3d32d049f9ce030e3dfff",
+      "bytes": 1221,
+      "role": "frame"
+    },
+    {
+      "path": "clean_015.png",
+      "sha256": "9705b7c7f61ac8e3e72e502f7e3f2d3f63e4256468c3d32d049f9ce030e3dfff",
+      "bytes": 1221,
+      "role": "frame"
+    }
+  ],
+  "inputDigest": "532f29db94d2380bfec1c95c11e408e1bd369b83850e0374b3b8f9d0e24fca43",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../frames",
+  "renderer": {
+    "name": "ffmpeg",
+    "version": "7.1.5-0+deb13u1"
+  }
+}

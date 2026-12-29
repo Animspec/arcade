@@ -1,0 +1,40 @@
+{
+  "background": "black",
+  "pixelMode": true,
+  "assets": {
+    "sky": {
+      "width": 240,
+      "height": 144,
+      "sha256": "8cf02d3ddebe4e689122f87436c93e7aef90eeb278e2c2c27c8fc9c77358bbdc"
+    },
+    "actor": {
+      "width": 2048,
+      "height": 768,
+      "sha256": "ba0f7213c6d7ef7e760fc67b3780080389a53c72aae61aec8d293400bc5a0d81"
+    }
+  },
+  "layers": [
+    {
+      "type": "image",
+      "asset": "sky",
+      "fit": "stretch",
+      "smoothing": "nearest",
+      "drive": "none"
+    },
+    {
+      "type": "image",
+      "asset": "actor",
+      "x": 0.36666666666666664,
+      "y": 0.1736111111111111,
+      "anchor": "top-left",
+      "fit": "none",
+      "drive": "none",
+      "smoothing": "nearest",
+      "sheetCols": 8,
+      "sheetRows": 2,
+      "frames": 16,
+      "fps": 8,
+      "loop": "repeat"
+    }
+  ]
+}

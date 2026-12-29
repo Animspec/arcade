@@ -1,0 +1,15 @@
+{
+  "seconds": 12,
+  "rate": 24,
+  "count": 288,
+  "cues": {
+    "release": 1.5,
+    "catch": 2,
+    "launch": 4.25,
+    "land": 5.75,
+    "deliver": 8.25,
+    "ignite": 9.5
+  },
+  "changed": 267,
+  "repeatSamplesPerCut": 42
+}

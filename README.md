@@ -4,6 +4,8 @@
 
 Eight original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Use “5 more cabinets” to show or hide the second row. Four cabinets are playable games and After Midnight lets you mix effects live. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
 
+[Pip and the Last Light](https://animspec.github.io/arcade/#forge) is a separate workshop study. Compare the same drawings with even spacing and Agent Sprite Forge timing, then [rebuild both cuts](studio/forge/).
+
 | Film | Try it | Project |
 | --- | --- | --- |
 | [Play Metro Justice](https://animspec.github.io/arcade/#play-metro) | Read a warning and guard against ticket bots on a CPS-inspired street | [ZIP](public/kits/metro.zip) |

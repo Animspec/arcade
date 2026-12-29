@@ -1,0 +1,11 @@
+Pip jump interoperability study
+
+The example code (bridge.mjs and render.mjs), pixel art and scene are distributed under Apache-2.0. See LICENSE.
+Pip is adapted from the AnimSpec Arcade Skybound Courier sprite with new jump poses, registration padding and a new skyline.
+https://github.com/Animspec/arcade/blob/2c7a44fdb6bce8b57be2c22676797bca1a1d7b2b/studio/sky.mjs
+Pip originated in AnimSpec STEM Lab. https://github.com/Animspec/Stem
+
+forge-runtime.mjs is copied unchanged from Agent Sprite Forge (MIT, see FORGE-LICENSE.txt).
+https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/video2dsprite/references/runtime/forge-runtime.mjs
+Pip and the Last Light includes additional original art, an uneven sprite timeline and an independent wing cycle. No soundtrack is included.
+night/kit is the browser-safe subset of the AnimSpec Skills Pixel Sprite kit from Arcade, adapted from https://github.com/Animspec/animspec-skills/tree/457a6ebb1ee2371d3016775b503f1390f1ce6cb3/packages/kit/src (Apache-2.0). Node-only and unused functions are omitted.
