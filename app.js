@@ -1,3 +1,4 @@
+import { studioStudy } from "./forge.js";
 import { mountLive } from "./games/live.js";
 import { mount } from "./games/play.js";
 import { cpsPalette } from "./games/cps.js";
@@ -87,6 +88,10 @@ function floor() {
     if (archiveOpen) more.scrollIntoView({ block: "start" });
     else more.scrollIntoView({ block: "end" });
   };
+  app.insertAdjacentHTML(
+    "beforeend",
+    '<a class="forge-link" href="#forge">Workshop · Watch Pip and the Last Light →</a>',
+  );
   if (played.size >= 3)
     app.insertAdjacentHTML(
       "beforeend",
@@ -177,6 +182,7 @@ function playable(f) {
  <p><b>1 · Spark</b> removes 4 curse points.<br><b>2 · Guard</b> blocks one hit and charges your next Spark to 8.<br><b>3 · Herb</b> restores up to 8 HP once.</p>`
  }
  <a class="cta" href="${f.filmHref}">Watch the short & learn →</a> ${download(f)}
+ ${f.id === "sky" ? '<p><a href="#forge">See Pip in the Sprite Forge study →</a></p>' : ""}
  <p class="credit">Try <a href="#cps-${f.id}">CPS-1 colors in the lab →</a></p></div>
  </div></section>`;
   const board = $(".board");
@@ -294,6 +300,7 @@ const tools = [
   ["workshop", "Console lab"],
   ["vocab", "Vocabulary"],
   ["prompt", "Story studio"],
+  ["forge", "Pip × Sprite Forge"],
 ];
 function workshop(key, param) {
   app.innerHTML = `<section class="page">${title("Creator tools", "Workshop", "Try a palette, inspect a layer, or plan your own short.")}
@@ -476,6 +483,7 @@ function saveText(text) {
 }
 function guide() {
   app.innerHTML = `<section class="page">${title("Field guide", "From pixels to film", "Choose a lesson, change one detail, then render your own cut.")}
+ <a class="forge-link" href="#forge">New study · Compare two cuts of Pip and the Last Light →</a>
  ${stories.map((f) => `<article class="lesson ${f.id}"><a href="${f.filmHref}"><img src="films/${f.id}.png" alt="${f.title}"></a><div><span class="pixel">${f.tech}</span><h2>${f.title}</h2><p>${f.challenge}</p><a href="${f.filmHref}">Watch & learn →</a>${f.game ? ` · <a href="${f.href}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a>` : ""}</div>${download(f)}</article>`).join("")}
  <article><h2>Render your remix</h2>
  <p>On macOS or Linux, install <a href="https://nodejs.org/">Node.js 22+</a> with npm and <a href="https://ffmpeg.org/download.html">FFmpeg with ffprobe</a>. Extract one project ZIP and open a terminal in the folder containing package.json.</p><pre>node -v
@@ -531,7 +539,7 @@ My checks are self-reported. If I have a project, suggest one action per gap. Ne
 function credits() {
   app.innerHTML = `<section class="page">${back}${title("Arcade", "Credits & licenses", "Eight original animated shorts by AnimSpec Arcade.")}
  <article><h2>Sound</h2>${stories.map((f) => "<p>" + f.title + " · " + music(f) + "</p>").join("")}<p>Tracks from incompetech.com were excerpted, faded, normalized and mixed with effects from the AnimSpec chip synthesizer.</p>
- <h2>Art & code</h2><p>Original pixel scenes, cabinet designs and source under <a href="${repo}/blob/main/LICENSE">Apache 2.0</a>. Animation kit and console rules from <a href="https://github.com/Animspec/animspec-skills">AnimSpec Skills</a>. Primitive examples from <a href="https://github.com/Animspec/animspec">AnimSpec</a>. Console names identify artistic references.</p>
+ <h2>Art & code</h2><p>The <a href="#forge">Pip timing study</a> includes the MIT-licensed runtime from Agent Sprite Forge by 0x0funky. <a href="${repo}/blob/main/studio/forge/FORGE-LICENSE.txt">Read the license ↗</a></p><p>Original pixel scenes, cabinet designs and source under <a href="${repo}/blob/main/LICENSE">Apache 2.0</a>. Animation kit and console rules from <a href="https://github.com/Animspec/animspec-skills">AnimSpec Skills</a>. Primitive examples from <a href="https://github.com/Animspec/animspec">AnimSpec</a>. Console names identify artistic references.</p>
  <p>Fonts under the SIL Open Font License · <a href="fonts/space-license.txt">Space Grotesk</a>, <a href="fonts/press-start-2p-license.txt">Press Start 2P</a> and <a href="fonts/silkscreen-license.txt">Silkscreen</a>.</p></article></section>`;
 }
 function route() {
@@ -552,6 +560,9 @@ function route() {
   } else if (film) {
     played.add(hash);
     story(film);
+  } else if (hash === "forge") {
+    section = "workshop";
+    studioStudy(app, repo);
   } else if (hash === "guide") guide();
   else if (hash === "homebrew") homebrew();
   else if (hash === "credits") credits();

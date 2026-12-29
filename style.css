@@ -1150,3 +1150,111 @@ label {
     grid-template-columns: 1fr;
   }
 }
+.forge-cover {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin: 12px 0 38px;
+}
+.forge-cover h1 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+.forge video {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  aspect-ratio: 16/9;
+  --deep: #47246388;
+  background: var(--ink);
+}
+.forge .columns video {
+  aspect-ratio: 5/3;
+}
+.forge .timing video {
+  aspect-ratio: 72/25;
+  max-width: 840px;
+  margin: 16px auto;
+}
+.forge .meta {
+  padding-top: 8px;
+  font-size: 14px;
+}
+.forge .pixel {
+  color: #ffce70;
+  font-size: 15px;
+}
+.forge .code-link {
+  display: inline-block;
+  margin-top: 12px;
+  margin-left: 8px;
+}
+.forge .moments {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.forge .moments button {
+  padding: 7px 13px;
+  font-size: 15px;
+}
+.forge .moments [aria-pressed="true"] {
+  background: var(--cyan);
+  color: var(--ink);
+}
+.forge .annotation {
+  color: #fff1bb;
+  text-align: center;
+  margin: 14px auto 0;
+  min-height: 3.2em;
+  max-width: 680px;
+}
+.forge .columns article,
+.forge-cover > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.forge .columns p {
+  margin-top: 14px;
+}
+.forge h2 {
+  margin-top: 9px;
+}
+.forge-link {
+  display: block;
+  margin: 18px auto 28px;
+  text-align: center;
+}
+@media (max-width: 850px) {
+  .forge-cover {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .forge-cover > div:last-child {
+    grid-row: 1;
+  }
+  .forge-cover p:not(.lead) {
+    display: none;
+  }
+  .forge-cover .code-link {
+    margin-left: 0;
+  }
+  .forge .timing {
+    padding: 15px;
+  }
+  .forge .moments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .forge .moments button {
+    font-size: 13px;
+    padding: 8px 1px;
+  }
+  .forge .meta {
+    gap: 4px;
+  }
+  .forge .meta span {
+    font-size: 12px;
+  }
+}

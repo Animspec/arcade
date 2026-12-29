@@ -27,3 +27,6 @@ Metro Justice uses Digital Lemonade and After Midnight uses Fluidscape under the
 Skybound Courier — Inspired by Kevin MacLeod, excerpt edited as above, CC BY 4.0
 https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022
 After Midnight uses the plasma, gridhorizon and tunnel drawing methods from AnimSpec 1.1.1 (Apache-2.0). The generated browser module adapts the canvas factory and helpers for this scene's grayscale inputs.
+
+Pip and the Last Light and the jump study use Agent Sprite Forge's unchanged forge-runtime.mjs (MIT). The source and download include the license and attribution.
+https://github.com/Animspec/arcade/blob/main/studio/forge/FORGE-LICENSE.txt
