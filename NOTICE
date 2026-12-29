@@ -34,3 +34,8 @@ https://github.com/Animspec/arcade/blob/main/studio/forge/FORGE-LICENSE.txt
 Sunwake and The Tide Machine are original AnimSpec film studies. Pip comes from AnimSpec STEM Lab via the Arcade workshop. Both use Agent Sprite Forge by 0x0funky (MIT). Sunwake uses its runtime and adapts codeart2d terrain and parallax examples. The Tide Machine uses the optional AnimSpec Forge plugin. The instrumental scores were generated with OpenAI Sound for the films. The Tide Machine adds original synthesized effects. The software licenses do not separately license the films or their music.
 https://github.com/open-fighter-labs/agent-sprite-forge/tree/b04eff2879d7197150dc0cc62ced638d3f0ddeb8
 https://github.com/Animspec/forge
+
+Enhanced editions of Final Round, Skybound Courier, Metro Justice and Rune Bloom
+Original pose sheets and location art created with OpenAI image generation for Arcade. Pip, overlays, effects, clip staging and movement are authored in code. The Forge reference artwork is not redistributed.
+The films use AnimSpec 1.1.1 and @animspec/forge 0.1.0. The browser uses Agent Sprite Forge's MIT runtime, copyright (c) 2026 0x0funky. See studio/enhanced/FORGE-LICENSE.txt and the license in public/enhanced. The sound effects and flash screen use the AnimSpec Skills kit credited above.
+The films reuse the Arcade excerpts of Digital Lemonade (Final Round and Metro Justice), Inspired (Skybound Courier) and Dream Culture (Rune Bloom) by Kevin MacLeod. The CC BY 4.0 links, credits and editing notes above apply.

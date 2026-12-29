@@ -1,0 +1,85 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "mira-heal",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "0f14a6ba459fd6afd3c4ebfec855fab5f7d7da48ee90cdce83a8aeaa74e581f5",
+      "bytes": 11803,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "44667a4ed2ecf655a14a9745d68dad46b9683334568f9d1b6937201dab4df0e7",
+      "bytes": 12762,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "c730f608b0902cba55cbca2b37745de616d3eab6842cc0b7ab7f0ed72199fdbd",
+      "bytes": 13483,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "abd2e458691df7984fde48def588f65c05e37aef21081c81c78d6d50ddbb1aa8",
+      "bytes": 11461,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "0f14a6ba459fd6afd3c4ebfec855fab5f7d7da48ee90cdce83a8aeaa74e581f5",
+      "bytes": 11803,
+      "role": "frame"
+    },
+    {
+      "path": "mira-heal.json",
+      "sha256": "ce4e21f76a16d1ecae5c30ff6926cd5ac34d90fe2092e621918c7ad2215c0f45",
+      "bytes": 695,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "68876c3a27822a5f3509a351998ccbd0693b1b11fcb07573b5e20a645ce1c530",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/mira-heal",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 5,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "ce4e21f76a16d1ecae5c30ff6926cd5ac34d90fe2092e621918c7ad2215c0f45"
+  }
+}

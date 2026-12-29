@@ -1,0 +1,103 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "nova-run",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "bee0dea1cad69754f77c81a384badd734cc22c928070753bab14b06143afddad",
+      "bytes": 9796,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "8ac345be3de264424704e549c64d40e8ccd1d66beeb3c70c82b5778e13615f64",
+      "bytes": 8770,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "6bcffefedd94f439148af404bead8745a84e0b96f7f76e2aeac3f88cd7c85ff0",
+      "bytes": 9538,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "811607418e7f36b6c257554a6f497935f4f4799cfd4bf4b00c8bda36084d40f9",
+      "bytes": 9809,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "66f3e77c220816fe2c7e2d3068f0568e82319136c3071337c0ddd59248695c85",
+      "bytes": 8458,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "c5fc92df09f956ecaa12d536fb8cce505d4191462f6cddc21d1e7030d4a6fa93",
+      "bytes": 8120,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "fd81ac5a144cfa469f925f5062cf1b1b26a5f05ca4704d0ae76897c3eb263691",
+      "bytes": 9243,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "6627a5b3e9cb4ee8ef6124e8b8e4311029fce3f3feb53a49f32aa5fff9d43ef2",
+      "bytes": 9972,
+      "role": "frame"
+    },
+    {
+      "path": "nova-run.json",
+      "sha256": "385a6f7bea3fc84d9a921f12b4a3f936662d6174945bebe30b8fadc26b1e0b73",
+      "bytes": 1007,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "c25c1b8dbd080eb4348cde8804061899b289ef202bb6107b814e68fc347a2d92",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/nova-run",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 8,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "385a6f7bea3fc84d9a921f12b4a3f936662d6174945bebe30b8fadc26b1e0b73"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "round",
+  "frames": 432,
+  "repeatChecks": 34,
+  "events": [
+    {
+      "name": "hit",
+      "n": 45
+    },
+    {
+      "name": "hit",
+      "n": 108
+    },
+    {
+      "name": "hit",
+      "n": 171
+    },
+    {
+      "name": "match",
+      "n": 420
+    }
+  ],
+  "hash": "9ade5e21a84f01f31f6ab7f70d7a6f98e063274b2ca5394fcb0dcb4e713d96b4",
+  "screen": {
+    "pass": true,
+    "frames": 432,
+    "hits": [],
+    "method": "WCAG 2.2 SC 2.3.1 screening; 10-degree field taken as 1/3 x 1/3 of the frame; not a certification"
+  }
+}

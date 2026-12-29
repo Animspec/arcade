@@ -1,0 +1,115 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "pip-run",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      36.0,
+      64.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "23de573e4e980572f7690ff8ce4769f387ff304af7b63e5f6524b766e9bf1599",
+      "bytes": 1051,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "7ed5edc195245330cbdfff4b9491bc0995919c154571b3a71e5252d624e30077",
+      "bytes": 1066,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "52d512ea5e7e9476a008cbf53fc15a01aca74b942c4222f504d983236fbe0503",
+      "bytes": 1064,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "cb8d04fa0b6254ec59a6a4a24fc2e1b906e7764d0007be344be03f6af144781f",
+      "bytes": 1069,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "cfb793a413123fb43ec83ca213d9472ba6bf5976dcfa27a958340f0d3348e365",
+      "bytes": 1083,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "31e6ad8b0e20480d8939a2fb5532d7864113526027f1de48cd8eb6f94627a127",
+      "bytes": 1029,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "de5072dc812ba0477dc1fa49e13159b2cf4c970c7c754be044904595ff88f6c8",
+      "bytes": 1034,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "62ecb2da146a701cc847b5512045ac886ec651017958341032eab96284f51ff9",
+      "bytes": 1026,
+      "role": "frame"
+    },
+    {
+      "path": "clean_008.png",
+      "sha256": "430d2b1b4ccd4d937b6d7e3d0f369e55e2ef56b2143b6dcbdba669bdb78275db",
+      "bytes": 1048,
+      "role": "frame"
+    },
+    {
+      "path": "clean_009.png",
+      "sha256": "27167dcd3b3fac623e8ba020c1c94335c48d33807023458725628eae648797c8",
+      "bytes": 1027,
+      "role": "frame"
+    },
+    {
+      "path": "pip-run.json",
+      "sha256": "5e4c0de5e696570a34c7a5589a1c4a94d99fde847b884fcf612e79574f438243",
+      "bytes": 1182,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "f0356c102a4bfcea246605746ad6934259727b864b6ead41ea999e8f09b04f93",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/pip-run",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 10,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "5e4c0de5e696570a34c7a5589a1c4a94d99fde847b884fcf612e79574f438243"
+  }
+}

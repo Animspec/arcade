@@ -1,0 +1,149 @@
+{
+  "status": "needs-visual-review",
+  "method": "engine_export package: forge_matte.matte_qa key-residue gate on every packaged source frame (alpha <= 16 cleared, D18; key from flag, D17); body-bounds and premultiplied seam diagnostics; selection, registration and review bound by sha256; forge_av encoders verify packet counts and keyframes; every encoded file is decoded completely",
+  "notProven": [
+    "Visual identity, contact and gait quality: a low seam ratio or stable bounds do not prove a seamless cycle or a planted foot.",
+    "Playback of the encoded files: run engine_export.py verify to decode them and compare them with the atlas, then validate_animation.py.",
+    "Browser, Safari, WebGL or iPhone playback, decoder throughput and memory on target devices.",
+    "Key-residue thresholds were set on one clip (report v2); unusual keys or costumes need a look."
+  ],
+  "checks": [
+    {
+      "id": "opaque_key_px",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "outer_ring_spill_fraction",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "semitransparent_fraction",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "enclosed_key_pockets",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "blank_frames",
+      "status": "pass",
+      "value": [],
+      "threshold": []
+    },
+    {
+      "id": "edge_touch_frames",
+      "status": "pass",
+      "value": [],
+      "threshold": []
+    },
+    {
+      "id": "loop_seam_over_p95",
+      "value": 0.755113,
+      "threshold": 1.1,
+      "status": "pass"
+    },
+    {
+      "id": "selection_hashes",
+      "status": "pass",
+      "value": "950154c24dde16731b0e9ab094ea2514bf1055e837047f11665f609ba821073d",
+      "threshold": null
+    },
+    {
+      "id": "registration",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "fps_cap",
+      "status": "pass",
+      "value": "8/1",
+      "threshold": "60/1"
+    },
+    {
+      "id": "review_verdict",
+      "status": "needs-visual-review",
+      "value": null,
+      "threshold": "accepted"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "ebf372869202076c18b4c0a0db7c54244d3373a682421de028fa280a53f17167",
+      "bytes": 8657
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "783f5831cded4460e9b9c17c54d49ba0840fedd6d2d4ea389c8165eeaf7fac5c",
+      "bytes": 8404
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "a52930f96b421958dfd1e4882b6a0906b5cbb6ff7b061ea74face0b3dda2516c",
+      "bytes": 8821
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "783f5831cded4460e9b9c17c54d49ba0840fedd6d2d4ea389c8165eeaf7fac5c",
+      "bytes": 8404
+    },
+    {
+      "path": "bot-patrol.json",
+      "sha256": "950154c24dde16731b0e9ab094ea2514bf1055e837047f11665f609ba821073d",
+      "bytes": 543
+    }
+  ],
+  "outputs": [
+    {
+      "path": "bot-patrol-poster.png",
+      "sha256": "bc28499cb12389bddaf991e4709b4d1f1109cab39d6352499562e8b8ee42e711",
+      "bytes": 8597
+    },
+    {
+      "path": "bot-patrol-atlas-00.png",
+      "sha256": "1fbdd7cc08ab56d4b9dae3ac01be0c1a7f61779946b6f43e7f3386b0ad153497",
+      "bytes": 25654
+    }
+  ],
+  "tool": {
+    "name": "engine_export.py",
+    "version": "1.2.1"
+  },
+  "loopRequested": true,
+  "frameCount": 4,
+  "durationSeconds": 0.5,
+  "blankFrames": [],
+  "edgeTouchFrames": [],
+  "boundsBottomSpanPx": 0,
+  "boundsCenterXSpanPx": 0.5,
+  "seamPremultipliedMAE": 0.012473,
+  "adjacentMedianMAE": 0.017249,
+  "seamToMedianRatio": 0.723,
+  "adjacentMaxMAE": 0.017249,
+  "notes": [
+    "Bounds bottom is a contact-drift proxy, not a tracked foot/root.",
+    "A similar first/last frame does not prove a seamless cycle or stable identity.",
+    "Airborne poses may legitimately change bottom position; review at runtime scale."
+  ],
+  "allowKeyResidue": false,
+  "keySource": "flag",
+  "seamReport": {
+    "frames": 4,
+    "seam": 3.586018,
+    "adjacent_median": 4.748981,
+    "adjacent_p95": 4.748981,
+    "adjacent_max": 4.748981,
+    "seam_over_median": 0.755113,
+    "seam_over_p95": 0.755113,
+    "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+  }
+}

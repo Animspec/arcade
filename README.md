@@ -4,6 +4,8 @@
 
 Eight original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Use “5 more cabinets” to show or hide the second row. Four cabinets are playable games and After Midnight lets you mix effects live. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
 
+**Enhanced editions** · [Watch and play four new cuts](public/enhanced/) or [rebuild them](studio/enhanced/). Final Round adds a timing challenge. Skybound Courier, Metro Justice and Rune Bloom put the same character poses in the films and the games. To try them locally, run `python3 -m http.server 8000 --directory public` from the repository root and open [the enhanced player](http://localhost:8000/enhanced/). The original eight lessons and project downloads remain available below.
+
 [Pip and the Last Light](https://animspec.github.io/arcade/#forge) is a separate workshop study. Compare the same drawings with even spacing and Agent Sprite Forge timing, then [rebuild both cuts](studio/forge/).
 
 | Film | Try it | Project |

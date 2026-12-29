@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "ren-peace",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "43388b3f7e3ae8fb50ad4e6c1e1f00bab7c4634e3a19ee1f627871fa07e19a84",
+      "bytes": 19716,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "b8c6369131db3dc1a3a2910031847edcbf7ff20a8ff543c26566b64aebb4e54c",
+      "bytes": 20807,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "eab0a4f5afc39fc9ad86708819ff47ae0c72431e33055c0c3275a7c170eb1401",
+      "bytes": 19941,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "9f6c52c18397f6916ad0d754fea0bb27c39056581e6c213af41ee6b2a511624c",
+      "bytes": 20270,
+      "role": "frame"
+    },
+    {
+      "path": "ren-peace.json",
+      "sha256": "0a9d4d6e6900c249066e5e931b9ba8cc52c129d38571a3212aae5a8dddee19e5",
+      "bytes": 609,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "bad0e1a11abfd23726c88204af960fd8057132cc4f90a2b96cd5e9106fe81a2f",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/ren-peace",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "0a9d4d6e6900c249066e5e931b9ba8cc52c129d38571a3212aae5a8dddee19e5"
+  }
+}

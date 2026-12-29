@@ -1,0 +1,91 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "pip-rise",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      36.0,
+      64.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "ba628329932ab291a51f89a4daa175f0dd535b7801ff3602b33e04810f12c969",
+      "bytes": 1075,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "07eff5a326018264ad9617dfc8c29a726fc7b44ff7bb59ffa04d6cfcdc8d7089",
+      "bytes": 1081,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "d711495b76a07eb44ed5a399a59a6a19a7573029d7ec390addbdddfc83ced9d7",
+      "bytes": 1061,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "126f778f6d2c372af052a0685b723c45f144761a30570bd71543d3b0d7edec78",
+      "bytes": 1090,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "f7251e88628506469a8a06a9dfd965d1da05973c2ea06123329c087157863965",
+      "bytes": 1099,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "eb35dbc033d9ab3233cc8d0274ffdbcb980621565b26b6784c23b8074d2b4dd2",
+      "bytes": 1093,
+      "role": "frame"
+    },
+    {
+      "path": "pip-rise.json",
+      "sha256": "df3ab07d5ef00668614591c573e950c35e5ec0dbf22dba760e20c1380f0a1de5",
+      "bytes": 715,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "f9604c5583a159cc1b97350daaaba003be5102a7d57f31e55fd3426243962adb",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/pip-rise",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 6,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "df3ab07d5ef00668614591c573e950c35e5ec0dbf22dba760e20c1380f0a1de5"
+  }
+}

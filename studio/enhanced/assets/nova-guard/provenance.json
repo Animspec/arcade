@@ -1,0 +1,67 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "nova-guard",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "a8302912807fb905e4ac7417cecf80047578c974ecc3034cbf3e3b4ca73925f8",
+      "bytes": 9681,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "13428d310bb19f71ba22eb6710c78e72d4fa3afb4efbddebaa1169580cef9108",
+      "bytes": 10591,
+      "role": "frame"
+    },
+    {
+      "path": "nova-guard.json",
+      "sha256": "f02a0ca168d93c3a1520f324e371384c46777d2759704ffbcc68d5260ee9a049",
+      "bytes": 369,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "f61863bc762f52b751af50717193ba38450de6fbb9acbd50a3ac7e2111d4da73",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/nova-guard",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 2,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "f02a0ca168d93c3a1520f324e371384c46777d2759704ffbcc68d5260ee9a049"
+  }
+}

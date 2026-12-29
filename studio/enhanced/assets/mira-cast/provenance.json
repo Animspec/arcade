@@ -1,0 +1,97 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "mira-cast",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "c089f002dd1f95d1807e09031967f187bc047047d1a3203e5a092c36245a0e19",
+      "bytes": 13115,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "f38e4bcd8de3444386f7dbad79d21c0a8eb42f5bc0666f8378a31c0628d6f1cb",
+      "bytes": 13387,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "447b84c12e6fa424913828b47e07075f13e64605c3e53e5821ef93f40d5996dd",
+      "bytes": 13520,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "c098daced463e9d27af243ff3ceb0b4020d285ac1e8cc4ee8acc4a8776dbb8cb",
+      "bytes": 13335,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "447b84c12e6fa424913828b47e07075f13e64605c3e53e5821ef93f40d5996dd",
+      "bytes": 13520,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "f38e4bcd8de3444386f7dbad79d21c0a8eb42f5bc0666f8378a31c0628d6f1cb",
+      "bytes": 13387,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "d162389d776500192e2c5135313e15c6dfed87bd6a3f0877c193ef05f1075b81",
+      "bytes": 13738,
+      "role": "frame"
+    },
+    {
+      "path": "mira-cast.json",
+      "sha256": "b7b954713e9019581d764b12b8511629912ffcef096f491d654402ddc0664912",
+      "bytes": 873,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "f7f53693fbadb49305df93a02cf36857f264f7d68d462bc413a885dd6b17a68c",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/mira-cast",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 7,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "b7b954713e9019581d764b12b8511629912ffcef096f491d654402ddc0664912"
+  }
+}

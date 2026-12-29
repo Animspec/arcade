@@ -1,0 +1,115 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "owl-fly",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "8bc1d15593dcac0618c32fa15ceba71eb8345da723be6de4f3ad289b372d56e9",
+      "bytes": 30889,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "c13b6754c68d5e03c889296ae6e2eba8b8cede2b953241aeb5137a67a8361bc8",
+      "bytes": 26941,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "3e375a141805f0ef9c1dc777ce97f98d931ba0dbb2db1701d6fa877fc28dd892",
+      "bytes": 25292,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "13c1dfe8fe665a1402418242a8b5bfb16c8111349e6e78544b6722ead25acd8a",
+      "bytes": 23944,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "1673e2b1a7c189f7c4a97901a8afcf22559a9a09a27cc43c225972499db65be5",
+      "bytes": 23296,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "4ea66c1075c42c7870639e773f5dd6615dc9d37f0945b21be35a9ceeb7d3827d",
+      "bytes": 22121,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "4778141e93a782ae6d49e16170e532ff545aa27ec4e236d5d70ea5ad99289f3c",
+      "bytes": 22225,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "6b7f4adceed347da8882c3bba5b24dfe8ca004d6e00408e66c903fd7e993a5ad",
+      "bytes": 24655,
+      "role": "frame"
+    },
+    {
+      "path": "clean_008.png",
+      "sha256": "a422069ed51e7f95e49ac69a3288f89c64e0f0b8278d109c0a9898435d9a7256",
+      "bytes": 27171,
+      "role": "frame"
+    },
+    {
+      "path": "clean_009.png",
+      "sha256": "c13b6754c68d5e03c889296ae6e2eba8b8cede2b953241aeb5137a67a8361bc8",
+      "bytes": 26941,
+      "role": "frame"
+    },
+    {
+      "path": "owl-fly.json",
+      "sha256": "13141a99242228e48f7b466e1c8cedc6e9097ec347e754ff962efd2142310461",
+      "bytes": 1128,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "287786dc76e0b3373471f4beb40d5a02cf90c5c9a5a80d221cd298f8467cb1d5",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/owl-fly",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 10,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "13141a99242228e48f7b466e1c8cedc6e9097ec347e754ff962efd2142310461"
+  }
+}

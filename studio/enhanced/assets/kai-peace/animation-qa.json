@@ -1,0 +1,133 @@
+{
+  "status": "needs-visual-review",
+  "method": "engine_export package: forge_matte.matte_qa key-residue gate on every packaged source frame (alpha <= 16 cleared, D18; key from flag, D17); body-bounds and premultiplied seam diagnostics; selection, registration and review bound by sha256; forge_av encoders verify packet counts and keyframes; every encoded file is decoded completely",
+  "notProven": [
+    "Visual identity, contact and gait quality: a low seam ratio or stable bounds do not prove a seamless cycle or a planted foot.",
+    "Playback of the encoded files: run engine_export.py verify to decode them and compare them with the atlas, then validate_animation.py.",
+    "Browser, Safari, WebGL or iPhone playback, decoder throughput and memory on target devices.",
+    "Key-residue thresholds were set on one clip (report v2); unusual keys or costumes need a look."
+  ],
+  "checks": [
+    {
+      "id": "opaque_key_px",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "outer_ring_spill_fraction",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "semitransparent_fraction",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "enclosed_key_pockets",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "blank_frames",
+      "status": "pass",
+      "value": [],
+      "threshold": []
+    },
+    {
+      "id": "edge_touch_frames",
+      "status": "pass",
+      "value": [],
+      "threshold": []
+    },
+    {
+      "id": "selection_hashes",
+      "status": "pass",
+      "value": "7bd200bf9e3dead54e1ff90fb263f922cf425fafc309377bac9b25433ce53ac6",
+      "threshold": null
+    },
+    {
+      "id": "registration",
+      "status": "skipped",
+      "value": null,
+      "threshold": null
+    },
+    {
+      "id": "fps_cap",
+      "status": "pass",
+      "value": "20/9",
+      "threshold": "60/1"
+    },
+    {
+      "id": "review_verdict",
+      "status": "needs-visual-review",
+      "value": null,
+      "threshold": "accepted"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "16e4d8caadaf4b74a799a2af58ad2a7d784a07f1de553d56a5a23ece2e353f7e",
+      "bytes": 17930
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "270c23d260d35ba6ce6639eac74bdcc3dcf2e72003b3dbf4db8a3d4e38db68b1",
+      "bytes": 18176
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "58abee638230ac132b23edd47aebdd4d67c977654d743fb807eccf3767d15016",
+      "bytes": 18154
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "a6ef22909b4100dda4c52a1a39e1bbf985b974b28c19862b16c7de2111ca8d6a",
+      "bytes": 18909
+    },
+    {
+      "path": "kai-peace.json",
+      "sha256": "7bd200bf9e3dead54e1ff90fb263f922cf425fafc309377bac9b25433ce53ac6",
+      "bytes": 609
+    }
+  ],
+  "outputs": [
+    {
+      "path": "kai-peace-poster.png",
+      "sha256": "698e30a515b17909acc1c1a6a7898a9facc66e460372108bb689f7bf68a0afb8",
+      "bytes": 17774
+    },
+    {
+      "path": "kai-peace-atlas-00.png",
+      "sha256": "5185522fc423d356db0087ebfd361035f8781ccb10de5db49956d0467c062b8d",
+      "bytes": 71236
+    }
+  ],
+  "tool": {
+    "name": "engine_export.py",
+    "version": "1.2.1"
+  },
+  "loopRequested": false,
+  "frameCount": 4,
+  "durationSeconds": 1.7999999999999998,
+  "blankFrames": [],
+  "edgeTouchFrames": [],
+  "boundsBottomSpanPx": 0,
+  "boundsCenterXSpanPx": 14.0,
+  "seamPremultipliedMAE": 0.035037,
+  "adjacentMedianMAE": 0.035475,
+  "seamToMedianRatio": 0.988,
+  "adjacentMaxMAE": 0.035682,
+  "notes": [
+    "Bounds bottom is a contact-drift proxy, not a tracked foot/root.",
+    "A similar first/last frame does not prove a seamless cycle or stable identity.",
+    "Airborne poses may legitimately change bottom position; review at runtime scale."
+  ],
+  "allowKeyResidue": false,
+  "keySource": "flag"
+}

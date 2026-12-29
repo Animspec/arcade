@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "ren-idle",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "cf443e37865880f9152952ee510cf4f8b42b036c1a0c4b797489e532c2720eb3",
+      "bytes": 20010,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "bfe48e01b54b718fd5e04ed3cdda4794679ab88783b4d11de8b4ec0bdd9b159e",
+      "bytes": 20405,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "cf443e37865880f9152952ee510cf4f8b42b036c1a0c4b797489e532c2720eb3",
+      "bytes": 20010,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "d4fa066aca7bd4c8b1ce02581d3264b10409e63dc6087f82db9a0cfd4445c5b0",
+      "bytes": 19706,
+      "role": "frame"
+    },
+    {
+      "path": "ren-idle.json",
+      "sha256": "1858b32df6c0af2ac9d65df350277f1a8f111b606fefdc22c0651de313bffa74",
+      "bytes": 543,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "5bee1a2610dc756840711cef38036dd4474e443b6d5b02a719d538c0419a0821",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/ren-idle",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "1858b32df6c0af2ac9d65df350277f1a8f111b606fefdc22c0651de313bffa74"
+  }
+}

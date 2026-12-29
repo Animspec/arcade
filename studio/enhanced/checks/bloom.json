@@ -1,0 +1,66 @@
+{
+  "id": "bloom",
+  "frames": 432,
+  "repeatChecks": 34,
+  "events": [
+    {
+      "name": "turn",
+      "n": 45
+    },
+    {
+      "name": "sparkle",
+      "n": 72
+    },
+    {
+      "name": "hit",
+      "n": 96
+    },
+    {
+      "name": "select",
+      "n": 135
+    },
+    {
+      "name": "blip",
+      "n": 186
+    },
+    {
+      "name": "turn",
+      "n": 225
+    },
+    {
+      "name": "sparkle",
+      "n": 252
+    },
+    {
+      "name": "hit",
+      "n": 276
+    },
+    {
+      "name": "select",
+      "n": 315
+    },
+    {
+      "name": "blip",
+      "n": 366
+    },
+    {
+      "name": "turn",
+      "n": 405
+    },
+    {
+      "name": "sparkle",
+      "n": 432
+    },
+    {
+      "name": "match",
+      "n": 432
+    }
+  ],
+  "hash": "4378e4f311a52bb2639d379956f06d9fb647645f22d260060a94cfa01fb1a697",
+  "screen": {
+    "pass": true,
+    "frames": 432,
+    "hits": [],
+    "method": "WCAG 2.2 SC 2.3.1 screening; 10-degree field taken as 1/3 x 1/3 of the frame; not a certification"
+  }
+}

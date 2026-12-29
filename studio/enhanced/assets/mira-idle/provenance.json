@@ -1,0 +1,91 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "mira-idle",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "d162389d776500192e2c5135313e15c6dfed87bd6a3f0877c193ef05f1075b81",
+      "bytes": 13738,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "b45be3ac308241df73bff42e479b12f3aacc373979c6ac90d6ff33281c36b6ae",
+      "bytes": 14269,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "2c9d985dff1a0c12dd04fd2e106143dc23caa55dd133fd0281ce407c8c5762fd",
+      "bytes": 13851,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "3084b3b562ea55c9bce46b7f80208b6ba2551c8495c606639ef1108bb9580805",
+      "bytes": 13819,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "2c9d985dff1a0c12dd04fd2e106143dc23caa55dd133fd0281ce407c8c5762fd",
+      "bytes": 13851,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "b45be3ac308241df73bff42e479b12f3aacc373979c6ac90d6ff33281c36b6ae",
+      "bytes": 14269,
+      "role": "frame"
+    },
+    {
+      "path": "mira-idle.json",
+      "sha256": "c656504f149a92b774087eec344fdefecac4205fa8209adfa332cde7aeb9f2e1",
+      "bytes": 719,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "b1b212f4404920a6bfb632c930f3c0e87ff01e901807882a3e3b9a967b22b828",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/mira-idle",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 6,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "c656504f149a92b774087eec344fdefecac4205fa8209adfa332cde7aeb9f2e1"
+  }
+}

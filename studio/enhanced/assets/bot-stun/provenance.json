@@ -1,0 +1,73 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "bot-stun",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "10a12c807840044bac5e57c3a89062d1db39a1d826a54babbc93e0020e669c08",
+      "bytes": 9097,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "054573db718546601c8fdd823fbe341f94e4a883b58eb2990111e4a75862f8e3",
+      "bytes": 9462,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "10a12c807840044bac5e57c3a89062d1db39a1d826a54babbc93e0020e669c08",
+      "bytes": 9097,
+      "role": "frame"
+    },
+    {
+      "path": "bot-stun.json",
+      "sha256": "a8ae7423295cae46e1eb3165385530e3a947a5db97d9a350294905e5b07833ec",
+      "bytes": 457,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "d34910ef55ffff2b92292a265e80c5d4566768b5b8542c956d82e3df4a97e1d5",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/bot-stun",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 3,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "a8ae7423295cae46e1eb3165385530e3a947a5db97d9a350294905e5b07833ec"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "pip-idle",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      36.0,
+      64.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "5e4c1da7733eea38c92f147b06d6fb3515be6da8b374d3a3989a1b4cf8379687",
+      "bytes": 1023,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "be91564f794cfab2db515a2f7ac9a1fe103ba91b136267c36ce04b91b624ec64",
+      "bytes": 1006,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "c554b51e75e817ded4ae7e87d4b7fa5b2c027f5a1ce218fad484b05eec8557d8",
+      "bytes": 1007,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "d5e60d1d6f6d96d767c0c3e036f15e588934ab4fa84bd2f8086eb60522522d3b",
+      "bytes": 995,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "0283c61963d024fb37198bf4f9ffb9b711905dc0d0fef3f1e8eefe4d53989fd3",
+      "bytes": 1012,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "77a0abb9c1abf8d259aeb587f638dbdaf96338cf7c6b49ee37e654bacde41d42",
+      "bytes": 1012,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "952409ede0b7c24dbfd35102aa980ae5e53a7c92630d585f89450d1bab9233a4",
+      "bytes": 1007,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "9622e337c21b87d3d8117bb162175a4f167452811778cb7f7601f50c0eb2c3e8",
+      "bytes": 993,
+      "role": "frame"
+    },
+    {
+      "path": "clean_008.png",
+      "sha256": "8e851a9e09b644d0c2350e8ea4823c4ea827492e2894887910e0bdf4bda7ff80",
+      "bytes": 1017,
+      "role": "frame"
+    },
+    {
+      "path": "clean_009.png",
+      "sha256": "70e540d80cd83f9391a70e5fd57d730953b3260b2c2f6d135bf583a66c538a5e",
+      "bytes": 1030,
+      "role": "frame"
+    },
+    {
+      "path": "pip-idle.json",
+      "sha256": "3ffb9687009c4396ecc0b7be3e3ff4bf167d8c3b8c1fe590fe9f27109aa0ca75",
+      "bytes": 1072,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "3b27c56fc3cdca1f29244c22f6211a6efee306356594c7b73d09514e7fee2646",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/pip-idle",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 10,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "3ffb9687009c4396ecc0b7be3e3ff4bf167d8c3b8c1fe590fe9f27109aa0ca75"
+  }
+}

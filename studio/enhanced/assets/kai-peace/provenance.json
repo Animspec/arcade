@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "kai-peace",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "16e4d8caadaf4b74a799a2af58ad2a7d784a07f1de553d56a5a23ece2e353f7e",
+      "bytes": 17930,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "270c23d260d35ba6ce6639eac74bdcc3dcf2e72003b3dbf4db8a3d4e38db68b1",
+      "bytes": 18176,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "58abee638230ac132b23edd47aebdd4d67c977654d743fb807eccf3767d15016",
+      "bytes": 18154,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "a6ef22909b4100dda4c52a1a39e1bbf985b974b28c19862b16c7de2111ca8d6a",
+      "bytes": 18909,
+      "role": "frame"
+    },
+    {
+      "path": "kai-peace.json",
+      "sha256": "7bd200bf9e3dead54e1ff90fb263f922cf425fafc309377bac9b25433ce53ac6",
+      "bytes": 609,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "c6b1bf40ac7aaf9a46bb189730ce17efec75742726fdc4cda475113f6790743c",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/kai-peace",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "7bd200bf9e3dead54e1ff90fb263f922cf425fafc309377bac9b25433ce53ac6"
+  }
+}

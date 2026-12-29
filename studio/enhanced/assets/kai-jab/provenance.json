@@ -1,0 +1,109 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "kai-jab",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "69eacc57a76700d866d36104b46ad407091b9a0b44138216776d5513182b6bd9",
+      "bytes": 18425,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "5614bece483dc9054f0a33db6bfd7f8f480a2aaab88cd52c6d28b224c2a277d8",
+      "bytes": 17539,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "b2bb7daa0122b311fc17835ac53b9341bd7dc53e569a1735558b94f2c19feb59",
+      "bytes": 17328,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "3855134c051a4671f98aafae6a44eca3dcd7179ac23da2773d924aa51e4cc4b4",
+      "bytes": 19259,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "5886ab0fd3b973aed9d1045e0582a7c33fb847d884c829681d0928b05665f05c",
+      "bytes": 19769,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "3ff9b9e91ecebca5d6cb446a9a37e3834e39340f7acd57bddc0c85049da12fa2",
+      "bytes": 19366,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "d7cc164efb22f97c538772a805413ef216745553a35d278b55de66f72b980b27",
+      "bytes": 18880,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "69eacc57a76700d866d36104b46ad407091b9a0b44138216776d5513182b6bd9",
+      "bytes": 18425,
+      "role": "frame"
+    },
+    {
+      "path": "clean_008.png",
+      "sha256": "45ced9df8d0e25e179cf7684b8db129ea9fe716a53822d2537817faa5b60de74",
+      "bytes": 18582,
+      "role": "frame"
+    },
+    {
+      "path": "kai-jab.json",
+      "sha256": "d6a2299dad37a236e2b02b8d8c7f77554c6b8510567085ff2591f7830b34d3e0",
+      "bytes": 1044,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "2c6e03fe2a0c3b3c17e04bc63d3229a91e1fb5b16dbabaf1e100c0384673b6ce",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/kai-jab",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 9,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "d6a2299dad37a236e2b02b8d8c7f77554c6b8510567085ff2591f7830b34d3e0"
+  }
+}

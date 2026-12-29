@@ -1,0 +1,103 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "ren-block",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "cf443e37865880f9152952ee510cf4f8b42b036c1a0c4b797489e532c2720eb3",
+      "bytes": 20010,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "d4fa066aca7bd4c8b1ce02581d3264b10409e63dc6087f82db9a0cfd4445c5b0",
+      "bytes": 19706,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "81d74ea2a5023390fdf7e0b843d30009c353e3e9e0615fc10fb97b91349b8d00",
+      "bytes": 19998,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "849d0650ff33c397155a86ccc556ea5f8b29f049f7f2d428119d758075c63cdf",
+      "bytes": 20599,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "e805a4cdc808425f29b30532f24b4835a49f2b34a26829bae0c5c81a173f93c1",
+      "bytes": 25125,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "a6284cce6d828c5dc7c40341b01ba55e31895352e179458dd7fc55f9638c2603",
+      "bytes": 20652,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "d4fa066aca7bd4c8b1ce02581d3264b10409e63dc6087f82db9a0cfd4445c5b0",
+      "bytes": 19706,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "cf443e37865880f9152952ee510cf4f8b42b036c1a0c4b797489e532c2720eb3",
+      "bytes": 20010,
+      "role": "frame"
+    },
+    {
+      "path": "ren-block.json",
+      "sha256": "904703bc1d22a4267983486c9fac1fe4f059c152f95eb01cb5855d0be747443b",
+      "bytes": 960,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "d6ea3b6a815834559577f59a8f5d1aae81fcc74fe08f18c02c934e31e6119247",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/ren-block",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 8,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "904703bc1d22a4267983486c9fac1fe4f059c152f95eb01cb5855d0be747443b"
+  }
+}

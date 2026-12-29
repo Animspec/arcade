@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "kai-idle",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "cycle",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "45ced9df8d0e25e179cf7684b8db129ea9fe716a53822d2537817faa5b60de74",
+      "bytes": 18582,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "9f0349321a02ff9083ea73360e785a16c9ae23f8304cd57b6f2834018e59ac5c",
+      "bytes": 18902,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "45ced9df8d0e25e179cf7684b8db129ea9fe716a53822d2537817faa5b60de74",
+      "bytes": 18582,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "69eacc57a76700d866d36104b46ad407091b9a0b44138216776d5513182b6bd9",
+      "bytes": 18425,
+      "role": "frame"
+    },
+    {
+      "path": "kai-idle.json",
+      "sha256": "857271ddb33a1794c5430841f2f2367c9611acd5429720eee0d4fc21e7908fe6",
+      "bytes": 543,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "232888d26e679e778baafa0bc27489b74ceaca6761ece03b75a98de8b903dfd5",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/kai-idle",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "cycle",
+    "sha256": "857271ddb33a1794c5430841f2f2367c9611acd5429720eee0d4fc21e7908fe6"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "nova-win",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "a8302912807fb905e4ac7417cecf80047578c974ecc3034cbf3e3b4ca73925f8",
+      "bytes": 9681,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "65d71e75f973621db1d19894d474e60d16f130bd8bae50d7f1135bc1e5edd603",
+      "bytes": 10014,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "2a5b78e5a1ea1704ecc7d2b5f4eb8cd84870da7edc151ebc1304aa3e682ee1f2",
+      "bytes": 10254,
+      "role": "frame"
+    },
+    {
+      "path": "nova-win.json",
+      "sha256": "22b42da8cbb9c2cb1abcd3d9d00ffe3f1311a5f7dd874cee1f00dfa99ced762d",
+      "bytes": 518,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "d2eea2e270ae4d4de1b27b0dac25130bdeacd18ebfeebaeea085e77280b5d5a8",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/nova-win",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 3,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "22b42da8cbb9c2cb1abcd3d9d00ffe3f1311a5f7dd874cee1f00dfa99ced762d"
+  }
+}

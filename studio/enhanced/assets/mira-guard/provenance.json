@@ -1,0 +1,97 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "mira-guard",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "3f5e4b7b90108bd21dfeec2f29c118459caf04494d0e9b3f81f4d22ba5398d9a",
+      "bytes": 14201,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "585c314f3c8867937153fd3eb09b28b915b0bf48bfac8bd2b5cf2b939ef47055",
+      "bytes": 14067,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "07c86da6705955f99214d8b26cb1e25b37482315d2907c66dc8357970e7e9320",
+      "bytes": 13382,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "a46ef1f57a62feec40c6bb34eadd2de5bd565f09e7dde2d16a1adf227a4c4ceb",
+      "bytes": 13190,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "07c86da6705955f99214d8b26cb1e25b37482315d2907c66dc8357970e7e9320",
+      "bytes": 13382,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "585c314f3c8867937153fd3eb09b28b915b0bf48bfac8bd2b5cf2b939ef47055",
+      "bytes": 14067,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "3f5e4b7b90108bd21dfeec2f29c118459caf04494d0e9b3f81f4d22ba5398d9a",
+      "bytes": 14201,
+      "role": "frame"
+    },
+    {
+      "path": "mira-guard.json",
+      "sha256": "79839283bbc541f1542da0bb8e643b1093437c3f5c8b0dc542e904592e47d8b8",
+      "bytes": 873,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "b82aa0eaf35d3d5f0560023102c47db6af74c581e6524a36ad6c6ea26345376f",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/mira-guard",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 7,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "79839283bbc541f1542da0bb8e643b1093437c3f5c8b0dc542e904592e47d8b8"
+  }
+}

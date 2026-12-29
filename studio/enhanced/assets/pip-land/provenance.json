@@ -1,0 +1,85 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "pip-land",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      36.0,
+      64.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "9bda1faa460b2bfc1a9c3456cb2f0fd486122d51d55fd867854bd9356c69f99a",
+      "bytes": 983,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "8825e1f069d0214f6676d075c71468f23bce531157618bb26f0820d4e8749317",
+      "bytes": 985,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "d6ca19e65b969b92dd42131509b3d745f07d2b026bb07a105e08e09447faadc0",
+      "bytes": 1014,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "d1a6140c548ad8285486fd9b4e55e7be75d6fb1548d0c903fa09de3bb8e0b4b2",
+      "bytes": 1019,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "01dc35779793c85f28b3fc6cee372ac6fd1029c95310da3f3eac093aa99bd9be",
+      "bytes": 1015,
+      "role": "frame"
+    },
+    {
+      "path": "pip-land.json",
+      "sha256": "ce9399e6935bc4efc44f515f30f01ce85dc2a7c41a5b6bb5843595268a200bd9",
+      "bytes": 688,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "e84bb4bc7110d82bf90d1474b0464342e74b6faf36265fe0c6c692f8ed4e5ade",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/pip-land",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 5,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "ce9399e6935bc4efc44f515f30f01ce85dc2a7c41a5b6bb5843595268a200bd9"
+  }
+}

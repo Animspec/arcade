@@ -1,0 +1,73 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "bot-fall",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "10a12c807840044bac5e57c3a89062d1db39a1d826a54babbc93e0020e669c08",
+      "bytes": 9097,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "054573db718546601c8fdd823fbe341f94e4a883b58eb2990111e4a75862f8e3",
+      "bytes": 9462,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "791ba041ffa36d292d5973c3399134e8b7f5c19375bbf8a7fd2a2d68cbc34b26",
+      "bytes": 8324,
+      "role": "frame"
+    },
+    {
+      "path": "bot-fall.json",
+      "sha256": "10b3330acda1d592fbeca962b9eec212b6bbf7aee6b1be6fb5f2d49e1de4ec1c",
+      "bytes": 456,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "d70d217b876574e06e062ff557205e85d3d1c4d5234d91dc2b769b69f0ad50a4",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/bot-fall",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 3,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "10b3330acda1d592fbeca962b9eec212b6bbf7aee6b1be6fb5f2d49e1de4ec1c"
+  }
+}

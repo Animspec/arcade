@@ -1,0 +1,103 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "kai-block",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "45ced9df8d0e25e179cf7684b8db129ea9fe716a53822d2537817faa5b60de74",
+      "bytes": 18582,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "69eacc57a76700d866d36104b46ad407091b9a0b44138216776d5513182b6bd9",
+      "bytes": 18425,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "0153c2d3191dc63019e11d466757632b402a2078efa90c18aa3c67b0c0bd178f",
+      "bytes": 17717,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "a9ff626b6eedcb1e86d958342e8a372b2b82d32732814326649858d38576a5ae",
+      "bytes": 18692,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "697901d1537e83ffb34babd7c9a65e6e094e40cf209a18ba8bb538740c0b9432",
+      "bytes": 21280,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "d7cc164efb22f97c538772a805413ef216745553a35d278b55de66f72b980b27",
+      "bytes": 18880,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "69eacc57a76700d866d36104b46ad407091b9a0b44138216776d5513182b6bd9",
+      "bytes": 18425,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "45ced9df8d0e25e179cf7684b8db129ea9fe716a53822d2537817faa5b60de74",
+      "bytes": 18582,
+      "role": "frame"
+    },
+    {
+      "path": "kai-block.json",
+      "sha256": "652b38800954f9a11d812c7013da73c4e4fca1f04ce9c2e8422155907851b2ea",
+      "bytes": 960,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "f13498fa6d402fa5f470b36871f9655a38e04c3a0dcf3da4d191b1607af53365",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/kai-block",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 8,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "652b38800954f9a11d812c7013da73c4e4fca1f04ce9c2e8422155907851b2ea"
+  }
+}

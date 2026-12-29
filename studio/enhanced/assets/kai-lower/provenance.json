@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "kai-lower",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "45ced9df8d0e25e179cf7684b8db129ea9fe716a53822d2537817faa5b60de74",
+      "bytes": 18582,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "69eacc57a76700d866d36104b46ad407091b9a0b44138216776d5513182b6bd9",
+      "bytes": 18425,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "270c23d260d35ba6ce6639eac74bdcc3dcf2e72003b3dbf4db8a3d4e38db68b1",
+      "bytes": 18176,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "16e4d8caadaf4b74a799a2af58ad2a7d784a07f1de553d56a5a23ece2e353f7e",
+      "bytes": 17930,
+      "role": "frame"
+    },
+    {
+      "path": "kai-lower.json",
+      "sha256": "7e2ed343019007942981bf52e7cb75f6e34073a0c34bc776b1d86e5b1195ed41",
+      "bytes": 545,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "4c81b1d37d293287b5457742bd4707dde2dc384eb9f645957e5586a839043878",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/kai-lower",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "7e2ed343019007942981bf52e7cb75f6e34073a0c34bc776b1d86e5b1195ed41"
+  }
+}

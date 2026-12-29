@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Enhanced Edition · AnimSpec Arcade</title>
+    <style>
+      @font-face {
+        font-family: Space;
+        src: url(../fonts/space.woff2);
+        font-weight: 300 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Silk;
+        src: url(../fonts/silkscreen.woff2);
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --ink: #0c0d19;
+        --mint: #6bfee4;
+        --line: #37344b;
+        --muted: #bbb7d1;
+        --gold: #ffcf77;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 68% 4%, #271c3c, transparent 60%), #090914;
+        color: white;
+        min-height: 100vh;
+        font:
+          16px/1.5 Space,
+          system-ui,
+          sans-serif;
+      }
+      main,
+      header > div,
+      footer {
+        max-width: 1280px;
+        width: 92%;
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #0b0a17;
+      }
+      header > div,
+      .brand,
+      .row,
+      .switch,
+      .actions,
+      nav a,
+      .foot {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        justify-content: space-between;
+      }
+      header > div {
+        height: 72px;
+      }
+      a {
+        color: var(--mint);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 21px;
+        color: white;
+        letter-spacing: -1px;
+      }
+      .brand svg {
+        width: 32px;
+        color: var(--mint);
+      }
+      .pixel,
+      small {
+        font:
+          15px/1.45 Silk,
+          monospace;
+        color: var(--mint);
+        text-transform: uppercase;
+      }
+      .brand span {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 3px 10px;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 28px 0;
+      }
+      nav a {
+        justify-content: flex-start;
+        gap: 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        color: white;
+        background: #161629;
+        min-width: 0;
+      }
+      nav a[aria-current],
+      nav a:hover {
+        border-color: var(--mint);
+        background: #122830;
+        text-decoration: none;
+      }
+      nav img {
+        width: 33%;
+        aspect-ratio: 1.28;
+        object-fit: cover;
+        image-rendering: pixelated;
+        border-radius: 5px;
+      }
+      nav b {
+        line-height: 1.18;
+        display: block;
+        letter-spacing: -0.35px;
+        font-size: clamp(14px, 1.48vw, 20px);
+      }
+      nav small {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: minmax(0, 2.7fr) minmax(260px, 1fr);
+        gap: clamp(20px, 3vw, 40px);
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 57px);
+        letter-spacing: -0.055em;
+        margin: 0;
+        line-height: 1.08;
+      }
+      .row {
+        margin: 12px 0 23px;
+      }
+      .switch {
+        gap: 2px;
+        border: 1px solid var(--line);
+        background: var(--ink);
+        border-radius: 10px;
+        padding: 4px;
+      }
+      button {
+        font:
+          700 16px Space,
+          sans-serif;
+        background: #24223c;
+        border: 1px solid #45405e;
+        color: white;
+        border-radius: 8px;
+        padding: 12px 18px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--mint);
+      }
+      .switch button {
+        background: none;
+        border-color: transparent;
+      }
+      button[aria-pressed="true"],
+      button.down,
+      .primary {
+        background: var(--mint);
+        color: #0d1a20;
+      }
+      video,
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        image-rendering: pixelated;
+        border-radius: 10px;
+        background: #060611;
+        box-shadow:
+          0 0 0 1px #52476d,
+          0 14px 35px #0005;
+      }
+      aside {
+        padding-top: 4px;
+      }
+      h2 {
+        font-size: 28px;
+        line-height: 1.12;
+        letter-spacing: -1px;
+        margin: 10px 0;
+      }
+      p,
+      .foot,
+      footer {
+        color: var(--muted);
+      }
+      #details {
+        margin: 14px 0 18px;
+      }
+      .beat {
+        width: 100%;
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .beat small {
+        color: var(--gold);
+        font-size: 13px;
+      }
+      .beat:hover {
+        color: var(--mint);
+      }
+      .foot {
+        font-size: 14px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .actions {
+        justify-content: start;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+      }
+      #pad {
+        display: flex;
+        gap: 8px;
+        flex: 1;
+      }
+      #pad button {
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        flex: 1;
+      }
+      output {
+        color: var(--gold);
+        display: block;
+        margin-top: 12px;
+      }
+      #study {
+        border-top: 1px solid var(--line);
+        margin-top: 25px;
+        padding-top: 16px;
+      }
+      #study summary {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--mint);
+        cursor: pointer;
+      }
+      #study label {
+        display: inline-block;
+        margin: 16px 10px 16px 0;
+      }
+      #study select {
+        background: #18172b;
+        border: 1px solid #52476d;
+        border-radius: 6px;
+        font: inherit;
+        padding: 8px;
+        color: white;
+        margin-left: 6px;
+      }
+      #duration {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(155px, 44%), 1fr));
+        gap: 10px;
+        margin-top: 8px;
+      }
+      #strip figure {
+        margin: 0;
+        text-align: center;
+        padding: 8px 0;
+        background: #16162a;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      #strip canvas {
+        aspect-ratio: auto;
+        background: none;
+        box-shadow: none;
+        max-width: 235px;
+        margin: auto;
+      }
+      #strip figcaption {
+        font-size: 14px;
+        color: var(--gold);
+        margin-top: 6px;
+      }
+      footer {
+        font-size: 14px;
+        border-top: 1px solid var(--line);
+        margin-top: 36px;
+        padding: 18px 0 30px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 940px) {
+        nav {
+          grid-template-columns: 1fr 1fr;
+          margin: 16px 0;
+        }
+        nav img {
+          max-width: 72px;
+        }
+        nav small {
+          display: none;
+        }
+        nav b {
+          font-size: 17px;
+        }
+        section {
+          display: block;
+        }
+        aside {
+          margin: 25px 0;
+        }
+        #pad {
+          flex-basis: 100%;
+        }
+      }
+      @media (max-width: 600px) {
+        header > div {
+          height: 58px;
+        }
+        header a {
+          font-size: 14px;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 7px;
+        }
+        .brand span {
+          display: none;
+        }
+        nav {
+          gap: 7px;
+        }
+        nav a {
+          gap: 6px;
+          padding: 4px;
+        }
+        nav b {
+          font-size: 14px;
+        }
+        nav img {
+          width: 43px;
+          height: 42px;
+        }
+        .row {
+          flex-direction: column;
+          align-items: start;
+          gap: 12px;
+          margin-bottom: 15px;
+        }
+        .switch {
+          width: 100%;
+        }
+        .switch button {
+          flex: 1;
+        }
+        button {
+          font-size: 15px;
+          padding: 11px 8px;
+        }
+        .pixel {
+          font-size: 13px;
+        }
+        #pad button {
+          padding: 15px 5px;
+        }
+        .actions {
+          justify-content: space-between;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .foot {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="../"
+          ><svg viewBox="0 0 11 9" fill="currentColor" aria-hidden="true">
+            <path
+              d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v4h-1V6H9v2H8V7H3v1H2V6H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM1 8h2v1H1zm7 0h2v1H8z"
+              fill-rule="evenodd"
+            /></svg
+          >AnimSpec Arcade <span class="pixel">Enhanced Edition</span></a
+        ><a href="../#floor">Arcade floor</a>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Choose a cabinet"></nav>
+      <div class="pixel" id="genre"></div>
+      <div class="row">
+        <h1></h1>
+        <div class="switch">
+          <button id="watch">Watch film</button
+          ><button id="play">Play game</button>
+        </div>
+      </div>
+      <section>
+        <div>
+          <video controls playsinline preload="metadata"></video>
+          <div id="game" hidden>
+            <canvas width="384" height="216" aria-label="Game screen"></canvas>
+            <div class="actions">
+              <div id="pad"></div>
+              <button class="primary" id="pause">Start</button
+              ><button id="restart">Restart</button
+              ><button id="sound">Sound off</button>
+            </div>
+            <output aria-live="polite"></output>
+          </div>
+          <div class="foot">
+            <span id="meta"></span><a id="classic">Original lesson</a>
+          </div>
+        </div>
+        <aside>
+          <div class="pixel" id="eyebrow"></div>
+          <h2></h2>
+          <p id="details"></p>
+          <div id="beats"></div>
+        </aside>
+      </section>
+      <details id="study">
+        <summary>Inspect character poses</summary>
+        <label
+          >Move
+          <select id="clip"></select
+        ></label>
+        <span id="duration"></span>
+        <div id="strip"></div>
+      </details>
+    </main>
+    <footer>
+      <div id="credit"></div>
+      Original character art and environments created for AnimSpec Arcade with
+      OpenAI image generation and code. AnimSpec 1.1.1 ·
+      <a href="https://github.com/Animspec/Forge">Forge 0.1.0</a> ·
+      <a href="../NOTICE.txt">Credits</a>
+    </footer>
+    <script src="edition.js?v=76ca1955ee"></script>
+  </body>
+</html>

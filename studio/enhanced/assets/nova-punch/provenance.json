@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "nova-punch",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "ec1a3f55efa673fd36d1787a51f6d367f90b229551c0ec1b0bf6fa657b0cae16",
+      "bytes": 10343,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "ec1a3f55efa673fd36d1787a51f6d367f90b229551c0ec1b0bf6fa657b0cae16",
+      "bytes": 10343,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "9dbe77eaeb8e4e2efb029a2fb76e893f50f4273d988a85f9db187d3b26c22b72",
+      "bytes": 9873,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "65d71e75f973621db1d19894d474e60d16f130bd8bae50d7f1135bc1e5edd603",
+      "bytes": 10014,
+      "role": "frame"
+    },
+    {
+      "path": "nova-punch.json",
+      "sha256": "1772e4efe1d6bb2b96094648c524797527154ef1f50703f42198db2835f233a6",
+      "bytes": 602,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "1cdbe6516c1e28569dc54e6e170cea51e31a10dafd589ad6ba397e1ceec786e6",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/nova-punch",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "1772e4efe1d6bb2b96094648c524797527154ef1f50703f42198db2835f233a6"
+  }
+}

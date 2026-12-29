@@ -1,0 +1,73 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "bot-attack",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "72c3ae027f25c02daaba3e267990de5233841a8810855d78d328e4e9e30d2234",
+      "bytes": 9606,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "0457de2d94096482ee463c763c7170dce774bb69552966654fdaf3e0dcfe3f8e",
+      "bytes": 9168,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "783f5831cded4460e9b9c17c54d49ba0840fedd6d2d4ea389c8165eeaf7fac5c",
+      "bytes": 8404,
+      "role": "frame"
+    },
+    {
+      "path": "bot-attack.json",
+      "sha256": "884554450327e4cbd1b2902e719274df054e51bec540cd000df3b5eee26a0777",
+      "bytes": 457,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "b67d84ae11787d3346c14d2b5eeab5e91f6ad4fbe66060c96eca590452529d49",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/bot-attack",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 3,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "884554450327e4cbd1b2902e719274df054e51bec540cd000df3b5eee26a0777"
+  }
+}

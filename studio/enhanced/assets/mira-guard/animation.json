@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "3.0",
+  "name": "mira-guard",
+  "sourceSize": [
+    200,
+    160
+  ],
+  "sourceAnchor": [
+    100.0,
+    156.0
+  ],
+  "inputFrameSize": [
+    200,
+    160
+  ],
+  "sourceRect": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+  ],
+  "sourceRectFormat": "x,y,width,height",
+  "encodedSize": [
+    200,
+    160
+  ],
+  "contentSize": [
+    200,
+    160
+  ],
+  "encodedAnchor": [
+    100.0,
+    156.0
+  ],
+  "registration": {
+    "mode": "preserved",
+    "legacyMode": "preserved-source-canvas"
+  },
+  "fps": 5.780346820809249,
+  "fpsRational": "1000/173",
+  "frameCount": 7,
+  "durationSeconds": 1.211,
+  "loop": false,
+  "reviewStatus": "needs-visual-review",
+  "hitEvents": [],
+  "poster": {
+    "file": "mira-guard-poster.png",
+    "bytes": 14072,
+    "sha256": "028fd5ee43b2d31de0633732069a314472933341b225d4866c28c92fbd838ce4"
+  },
+  "fallback": {
+    "type": "png-atlas",
+    "cellSize": [
+      200,
+      160
+    ],
+    "pages": [
+      {
+        "file": "mira-guard-atlas-00.png",
+        "bytes": 55328,
+        "sha256": "357c201f124fb8c1210b6a3e716900f133985f1ad968888f23ec8efcb4bcc96e",
+        "firstFrame": 0,
+        "frameCount": 7,
+        "columns": 7
+      }
+    ]
+  },
+  "qa": {
+    "status": "needs-visual-review",
+    "method": "engine_export package: forge_matte.matte_qa key-residue gate on every packaged source frame (alpha <= 16 cleared, D18; key from flag, D17); body-bounds and premultiplied seam diagnostics; selection, registration and review bound by sha256; forge_av encoders verify packet counts and keyframes; every encoded file is decoded completely",
+    "notProven": [
+      "Visual identity, contact and gait quality: a low seam ratio or stable bounds do not prove a seamless cycle or a planted foot.",
+      "Playback of the encoded files: run engine_export.py verify to decode them and compare them with the atlas, then validate_animation.py.",
+      "Browser, Safari, WebGL or iPhone playback, decoder throughput and memory on target devices.",
+      "Key-residue thresholds were set on one clip (report v2); unusual keys or costumes need a look."
+    ],
+    "checks": [
+      {
+        "id": "opaque_key_px",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "outer_ring_spill_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "semitransparent_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "enclosed_key_pockets",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "blank_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "edge_touch_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "selection_hashes",
+        "status": "pass",
+        "value": "79839283bbc541f1542da0bb8e643b1093437c3f5c8b0dc542e904592e47d8b8",
+        "threshold": null
+      },
+      {
+        "id": "registration",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "fps_cap",
+        "status": "pass",
+        "value": "1000/173",
+        "threshold": "60/1"
+      },
+      {
+        "id": "review_verdict",
+        "status": "needs-visual-review",
+        "value": null,
+        "threshold": "accepted"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "clean_000.png",
+        "sha256": "3f5e4b7b90108bd21dfeec2f29c118459caf04494d0e9b3f81f4d22ba5398d9a",
+        "bytes": 14201
+      },
+      {
+        "path": "clean_001.png",
+        "sha256": "585c314f3c8867937153fd3eb09b28b915b0bf48bfac8bd2b5cf2b939ef47055",
+        "bytes": 14067
+      },
+      {
+        "path": "clean_002.png",
+        "sha256": "07c86da6705955f99214d8b26cb1e25b37482315d2907c66dc8357970e7e9320",
+        "bytes": 13382
+      },
+      {
+        "path": "clean_003.png",
+        "sha256": "a46ef1f57a62feec40c6bb34eadd2de5bd565f09e7dde2d16a1adf227a4c4ceb",
+        "bytes": 13190
+      },
+      {
+        "path": "clean_004.png",
+        "sha256": "07c86da6705955f99214d8b26cb1e25b37482315d2907c66dc8357970e7e9320",
+        "bytes": 13382
+      },
+      {
+        "path": "clean_005.png",
+        "sha256": "585c314f3c8867937153fd3eb09b28b915b0bf48bfac8bd2b5cf2b939ef47055",
+        "bytes": 14067
+      },
+      {
+        "path": "clean_006.png",
+        "sha256": "3f5e4b7b90108bd21dfeec2f29c118459caf04494d0e9b3f81f4d22ba5398d9a",
+        "bytes": 14201
+      },
+      {
+        "path": "mira-guard.json",
+        "sha256": "79839283bbc541f1542da0bb8e643b1093437c3f5c8b0dc542e904592e47d8b8",
+        "bytes": 873
+      }
+    ],
+    "outputs": [
+      {
+        "path": "mira-guard-poster.png",
+        "sha256": "028fd5ee43b2d31de0633732069a314472933341b225d4866c28c92fbd838ce4",
+        "bytes": 14072
+      },
+      {
+        "path": "mira-guard-atlas-00.png",
+        "sha256": "357c201f124fb8c1210b6a3e716900f133985f1ad968888f23ec8efcb4bcc96e",
+        "bytes": 55328
+      }
+    ],
+    "tool": {
+      "name": "engine_export.py",
+      "version": "1.2.1"
+    },
+    "loopRequested": false,
+    "frameCount": 7,
+    "durationSeconds": 1.2109999999999999,
+    "blankFrames": [],
+    "edgeTouchFrames": [],
+    "boundsBottomSpanPx": 0,
+    "boundsCenterXSpanPx": 2.5,
+    "seamPremultipliedMAE": 0.0,
+    "adjacentMedianMAE": 0.026891,
+    "seamToMedianRatio": 0.0,
+    "adjacentMaxMAE": 0.037772,
+    "notes": [
+      "Bounds bottom is a contact-drift proxy, not a tracked foot/root.",
+      "A similar first/last frame does not prove a seamless cycle or stable identity.",
+      "Airborne poses may legitimately change bottom position; review at runtime scale."
+    ],
+    "allowKeyResidue": false,
+    "keySource": "flag"
+  },
+  "inputFrames": [
+    {
+      "file": "clean_000.png",
+      "bytes": 14201,
+      "sha256": "3f5e4b7b90108bd21dfeec2f29c118459caf04494d0e9b3f81f4d22ba5398d9a"
+    },
+    {
+      "file": "clean_001.png",
+      "bytes": 14067,
+      "sha256": "585c314f3c8867937153fd3eb09b28b915b0bf48bfac8bd2b5cf2b939ef47055"
+    },
+    {
+      "file": "clean_002.png",
+      "bytes": 13382,
+      "sha256": "07c86da6705955f99214d8b26cb1e25b37482315d2907c66dc8357970e7e9320"
+    },
+    {
+      "file": "clean_003.png",
+      "bytes": 13190,
+      "sha256": "a46ef1f57a62feec40c6bb34eadd2de5bd565f09e7dde2d16a1adf227a4c4ceb"
+    },
+    {
+      "file": "clean_004.png",
+      "bytes": 13382,
+      "sha256": "07c86da6705955f99214d8b26cb1e25b37482315d2907c66dc8357970e7e9320"
+    },
+    {
+      "file": "clean_005.png",
+      "bytes": 14067,
+      "sha256": "585c314f3c8867937153fd3eb09b28b915b0bf48bfac8bd2b5cf2b939ef47055"
+    },
+    {
+      "file": "clean_006.png",
+      "bytes": 14201,
+      "sha256": "3f5e4b7b90108bd21dfeec2f29c118459caf04494d0e9b3f81f4d22ba5398d9a"
+    }
+  ],
+  "runtimeNotes": [
+    "Game logic owns hit timings, damage and root motion.",
+    "Packed MP4 has no native alpha; reconstruct RGB and alpha before displaying.",
+    "Keep sourceSize/sourceAnchor for world geometry when selecting smaller media.",
+    "Use the PNG poster until a decoded first frame exists; preload only current scene actions.",
+    "Packed halves are padded to even sizes: crop RGB at (0, 0, width, height) and alpha (red) at (halfWidth, 0, width, height).",
+    "durationsMs is the timeline; fps/fpsRational is the constant rate of the video transports."
+  ],
+  "sourceIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "durationsMs": [
+    173,
+    173,
+    173,
+    173,
+    173,
+    173,
+    173
+  ],
+  "loopPolicy": "oneshot",
+  "events": [
+    {
+      "name": "custom:shield",
+      "atMs": 346,
+      "frame": 2
+    }
+  ],
+  "sampling": "nearest",
+  "pixelArt": true,
+  "provenanceFile": "provenance.json",
+  "artSource": "host_image",
+  "placeholder": false
+}

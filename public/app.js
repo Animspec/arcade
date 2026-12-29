@@ -90,7 +90,8 @@ function floor() {
   };
   app.insertAdjacentHTML(
     "beforeend",
-    `<div class="forge-link">Forge shorts · ${shortLinks} · <a href="#forge">Pip and the Last Light</a></div>`,
+    `<div class="forge-link"><a href="enhanced/#round">Enhanced edition · Watch and play four new cuts →</a></div>
+     <div class="forge-link">Forge shorts · ${shortLinks} · <a href="#forge">Pip and the Last Light</a></div>`,
   );
   if (played.size >= 3)
     app.insertAdjacentHTML(
@@ -160,6 +161,10 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && [document.body, app].includes(e.target))
     cards[selected].click();
 });
+const enhanced = (f, play = false) =>
+  ["round", "sky", "metro", "bloom"].includes(f.id)
+    ? `<a class="cta" href="enhanced/#${f.id}${play ? "/play" : ""}">Enhanced edition →</a><br>`
+    : "";
 const download = (f) =>
   `<a class="cta" href="kits/${f.id}.zip" download>↓ Download project</a>`;
 function playable(f) {
@@ -181,7 +186,7 @@ function playable(f) {
        : `<p>Clear the owl’s curse before Mira runs out of HP. Pick a move or press its number. The owl replies after each move.</p>
  <p><b>1 · Spark</b> removes 4 curse points.<br><b>2 · Guard</b> blocks one hit and charges your next Spark to 8.<br><b>3 · Herb</b> restores up to 8 HP once.</p>`
  }
- <a class="cta" href="${f.filmHref}">Watch the short & learn →</a> ${download(f)}
+ ${enhanced(f, true)}<a class="cta" href="${f.filmHref}">Watch the short & learn →</a> ${download(f)}
  ${f.id === "sky" ? '<p><a href="#forge">See Pip in the Sprite Forge study →</a></p>' : ""}
  <p class="credit">Try <a href="#cps-${f.id}">CPS-1 colors in the lab →</a></p></div>
  </div></section>`;
@@ -212,7 +217,7 @@ function story(f) {
  <output></output><button id="inspect">Play from here</button>
  </details></div>
  <div><span class="pixel">${f.genre}</span><h1>${name}</h1><p class="lead">${f.hook}</p>
- ${f.game ? `<a class="cta" href="${f.href}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
+ ${enhanced(f)}${f.game ? `<a class="cta" href="${f.href}">${f.id === "midnight" ? "Mix demo" : "Play game"} →</a><br>` : ""}<button class="cta" id="restart">↻ Replay</button> ${download(f)}
  <p class="credit">Music · ${music(f)}<br>Excerpt mixed with AnimSpec chip effects.</p></div></div>
  <div class="columns"><article id="transcript"><h2>Story</h2><p>Select a moment to play from there.</p>
  ${f.beats.map(([t, h, p]) => `<button class="beat" data-t="${t}"><time>00:${String(t).padStart(2, "0")}</time><span><b>${h}</b>${p}</span></button>`).join("")}</article>

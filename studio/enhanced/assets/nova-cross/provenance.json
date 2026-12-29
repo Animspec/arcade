@@ -1,0 +1,79 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "nova-cross",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      100.0,
+      156.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "e3eb3499393c366e355114514df5019f42dd8a6a6184f94940eff2f2852ad09b",
+      "bytes": 10735,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "e3eb3499393c366e355114514df5019f42dd8a6a6184f94940eff2f2852ad09b",
+      "bytes": 10735,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "a8302912807fb905e4ac7417cecf80047578c974ecc3034cbf3e3b4ca73925f8",
+      "bytes": 9681,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "65d71e75f973621db1d19894d474e60d16f130bd8bae50d7f1135bc1e5edd603",
+      "bytes": 10014,
+      "role": "frame"
+    },
+    {
+      "path": "nova-cross.json",
+      "sha256": "44b69193089aebb64f27198c106915ac631f3376d953bc77050776996cae47f0",
+      "bytes": 601,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "43e3289094c3f949ca47f4521e8359fd4ef218daf2ae93681f80dea4e76622e8",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../source/nova-cross",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 4,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "44b69193089aebb64f27198c106915ac631f3376d953bc77050776996cae47f0"
+  }
+}
