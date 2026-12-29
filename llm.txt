@@ -33,3 +33,10 @@ To remix an interactive cabinet, edit its scene module. The playable version tak
 
 ## Sprite timing workshop
 [Pip and the Last Light](https://animspec.github.io/arcade/#forge) is a separate silent study. Compare the same 55 pose entries at a constant rate and with individual durations. Both versions use AnimSpec. The Agent Sprite Forge package carries pose durations, anchors and six events. The scene code directs the characters and environment. Download kits/pip-forge.zip and inspect README.md. Run npm ci, npm start and npm run night with Node 22+ and FFmpeg to recreate the jump, story, evenly timed control and comparison.
+
+## One-minute Forge films
+
+- [Sunwake](https://animspec.github.io/arcade/#sunwake) follows Pip from a moonlit village to a dragon’s shrine. Study the camera path at 00:10 and the handoff at 00:40.
+- [The Tide Machine](https://animspec.github.io/arcade/#the-tide-machine) turns a pinball record into a choice. Follow the wrench at 00:13 and the cursor at 00:37.
+
+These scripted films have separate Workshop players, English sound captions and original instrumental scores. See the [Director exercises](https://animspec.github.io/video-director/#watch-sunwake) and [animspec-world](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-world). The software licenses do not grant separate rights to the scores.
