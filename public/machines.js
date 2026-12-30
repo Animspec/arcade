@@ -33,8 +33,12 @@ const themes = {
 };
 const stripe = (x, y, w, color) =>
   `<path fill="${color}" d="M${x} ${y}h${w}l-8 10h-${w}z"/>`;
-function machine(id) {
-  const [light, edge, body, dark, glint] = themes[id];
+function machine(name, featured) {
+  const id = featured ? "new-" + name : name;
+  const [light, edge, body, dark] =
+    featured && name === "metro"
+      ? ["#a8ffde", "#1cedb1", "#087c80", "#053938"]
+      : themes[name];
   const gradient = (name, colors) =>
     `<linearGradient id="${name + id}" x2="0" y2="1">${colors.map((color, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${color}"/>`).join("")}</linearGradient>`;
   const screw = (x, y) =>
@@ -82,12 +86,21 @@ const decor = {
     '<path fill="#ffb245" d="M16 0L1 18h9L3 33l21-21h-9L23 0Z"/><path fill="#fff998" d="M16 1L3 16h10l-3 6 10-9h-8L20 1Z"/>',
   home: '<path fill="#73ffc0" d="M10 3h5v5h-5zm2 5h2v5h-2zM3 12h20v3h3v13H0V15h3z"/><path fill="#0c3132" d="M4 17h18v8H4z"/><path fill="#ceffaf" d="M7 19h3v4H7zm9 0h3v4h-3z"/>',
 };
-export function cabinet(f) {
+export function cabinet(f, { featured = false } = {}) {
+  const href = featured ? "enhanced/#" + f.id + "/play" : f.href;
+  const poster = (featured ? "floor/" : "films/") + f.id + ".png";
+  const movie = (featured ? "enhanced/" : "films/") + f.id + ".mp4";
+  const action =
+    featured || (f.game && f.id !== "midnight")
+      ? "Play game"
+      : f.id === "midnight"
+        ? "Mix demo"
+        : "Play story";
   const icon = '<svg viewBox="0 0 26 34">' + decor[f.id] + "</svg>";
-  return `<a class="cab ${f.id}" href="${f.href}" aria-label="${f.id === "midnight" ? "Mix demo" : f.game ? "Play game" : "Play story"} — ${f.title}">
- ${machine(f.id)}
+  return `<a class="cab ${f.id}" href="${href}" aria-label="${action} — ${f.title}${featured ? " enhanced" : ""}">
+ ${machine(f.id, featured)}
  <div class="marquee">${icon}<strong>${f.title}</strong>${icon}</div>
- <div class="display"><img width="240" height="160" alt="" src="films/${f.id}.png"><video playsinline muted loop preload="none" aria-hidden="true" poster="films/${f.id}.png" src="films/${f.id}.mp4"></video></div>
- <span class="genre">${f.genre}</span><span class="start"><b aria-hidden="true"></b> ${f.id === "midnight" ? "Mix demo" : f.game ? "Play game" : "Play story"}</span>
+ <div class="display"><img width="240" height="160" alt="" src="${poster}"><video playsinline muted loop preload="none" aria-hidden="true" poster="${poster}" src="${movie}"></video></div>
+ <span class="genre">${f.genre}</span><span class="start"><b aria-hidden="true"></b> ${action}</span>
  </a>`;
 }

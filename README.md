@@ -2,9 +2,11 @@
 
 [Enter the arcade](https://animspec.github.io/arcade/) · [Workshop](https://animspec.github.io/arcade/#workshop) · [Render guide](https://animspec.github.io/arcade/#guide) · [Contribute](CONTRIBUTING.md)
 
-Eight original animated shorts teach retro storytelling. Pick a cabinet with the arrow keys and Enter, or tap a screen. Use “5 more cabinets” to show or hide the second row. Four cabinets are playable games and After Midnight lets you mix effects live. Every cabinet includes a film and an animation lesson. Sound starts muted. Escape returns to the floor.
+The landing page opens with a silent reel of four enhanced games. Use the preview controls to pick a scene or pause it. The reel starts paused for reduced motion and data saving. Pick a cabinet with the arrow keys and Enter, or tap a screen. Watch opens the enhanced film and its pose inspector. Learn opens the original lesson.
 
-**Enhanced editions** · [Watch and play four new cuts](public/enhanced/) or [rebuild them](studio/enhanced/). Final Round adds a timing challenge. Skybound Courier, Metro Justice and Rune Bloom put the same character poses in the films and the games. To try them locally, run `python3 -m http.server 8000 --directory public` from the repository root and open [the enhanced player](http://localhost:8000/enhanced/). The original eight lessons and project downloads remain available below.
+Select **Show all 8 originals** to explore the classic cabinets, including four games and the After Midnight live mixer. Arcade cinema features Sunwake and The Tide Machine. **How it works** takes you to Behind the pixels, where you can compare the first jab in both versions of Final Round, pose by pose.
+
+**Enhanced editions** · [Watch and play four new cuts](https://animspec.github.io/arcade/enhanced/) or [rebuild them](studio/enhanced/). Final Round adds a timing challenge. Skybound Courier, Metro Justice and Rune Bloom put the same character poses in the films and the games. To try them locally, run `python3 -m http.server 8000 --directory public` from the repository root and open [the enhanced player](http://localhost:8000/enhanced/). The original eight lessons and project downloads remain available below.
 
 [Pip and the Last Light](https://animspec.github.io/arcade/#forge) is a separate workshop study. Compare the same drawings with even spacing and Agent Sprite Forge timing, then [rebuild both cuts](studio/forge/).
 
@@ -60,6 +62,8 @@ node --test studio/test.mjs
 ```
 
 The scene modules use the AnimSpec Pixel Sprite kit. The renderer pins the sheet digest, validates the AnimSpec 1.1.1 image layer, renders at 24 fps, checks sampled frames twice and runs a flash screen. A pass is not a certification. Tests also check packaged specs, vocabulary examples, media tracks and attribution.
+
+To regenerate the landing page assets, run `npm ci` and `node marquee.mjs` in `studio/enhanced`. This renders the 24-second reel without scoreboards, checks all 576 frames, and extracts the comparison strips from the two cuts at matching offsets from the first strike.
 
 After editing any site module or CSS, run `node tools/version-site.mjs` before testing. The packaging command runs it automatically. The import map gives the floor, routes and game modules a common content-based cache key.
 

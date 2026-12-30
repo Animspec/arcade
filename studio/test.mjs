@@ -278,3 +278,47 @@ test("Forge shorts have distinct routes, working media and timed scene links", (
     beats.forEach(([time],i) => assert(time < 60 && (!i || time > beats[i-1][0])));
   }
 });
+
+import { featured, landing } from "../public/floor.js";
+import { jab } from "../public/floor/timings.js";
+
+test("Landing links match the enhanced player, classic archive and cinema", () => {
+  const markup = landing();
+  const ids = [...markup.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  assert.equal(new Set(featured).size, 4);
+  const player = readFileSync(path("enhanced/edition.js"), "utf8");
+  for (const id of featured) {
+    const f = stories.find((s) => s.id === id);
+    assert.ok(player.includes(f.title));
+    assert.ok(markup.includes(cabinet(f, { featured: true })));
+    assert.ok(markup.includes(`href="enhanced/#${id}" aria-label="Watch ${f.title}"`));
+    assert.ok(markup.includes(`href="${f.filmHref}" aria-label="Learn how ${f.title} works"`));
+    assert.ok(readFileSync(path("floor/" + id + ".png")).length);
+    assert.ok(readFileSync(path("enhanced/" + id + ".mp4")).length);
+  }
+  const archive = markup.split('id="archive"')[1];
+  for (const f of stories) assert.ok(archive.includes(cabinet(f)));
+  for (const f of shorts) assert.ok(markup.includes(`href="#${f.id}"`));
+});
+
+test("Marquee has four silent six-second cuts and the comparison matches Kai’s clip", async () => {
+  const file = path("floor/reel.mp4");
+  const { streams } = JSON.parse(execFileSync("ffprobe", [
+    "-v", "error", "-show_streams", "-of", "json", file,
+  ]));
+  assert.equal(streams.length, 1);
+  assert.equal(streams[0].codec_name, "h264");
+  assert.equal(streams[0].r_frame_rate, "24/1");
+  assert.equal(+streams[0].nb_frames, 24 * 6 * featured.length);
+  const report = await checkFlash(file);
+  assert.ok(report.pass);
+  const clip = JSON.parse(readFileSync(path("../studio/enhanced/assets/kai-jab/animation.json")));
+  assert.equal(jab.length, clip.frameCount);
+  assert.equal(jab.reduce((sum, p) => sum + p.hold, 0), clip.durationSeconds * 1000);
+  assert.equal(jab.filter((p) => p.offset === 0).length, 1);
+  for (const [name, width] of [["classic", 240], ["enhanced", 384], ["poses", 200]]) {
+    const png = readFileSync(path("floor/" + name + ".png"));
+    assert.equal(png.readUInt32BE(16), width * jab.length);
+  }
+});

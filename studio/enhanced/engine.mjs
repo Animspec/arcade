@@ -51,9 +51,9 @@ export function timeline(id) {
   assert(a.win, id + " demo failed");
   return states;
 }
-export function paint(a, index) {
+export function paint(a, index, { hud = true } = {}) {
   const t = index / 24;
-  const actors = scene(bg, fg, plate, a, t, cues).map(
+  const actors = scene(bg, fg, plate, a, t, cues, false, hud).map(
     ({ id, x, y, flip, scale, opacity, startMs }) => ({
       ...layers[id],
       x: x / W,

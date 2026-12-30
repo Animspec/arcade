@@ -4,7 +4,7 @@ import { mount } from "./games/play.js";
 import { cpsPalette } from "./games/cps.js";
 let unmount;
 import { stories, vocab } from "./stories.js";
-import { cabinet, logo } from "./machines.js";
+import { landing, activateFloor, featured } from "./floor.js";
 import { CONSOLES, applyPalette } from "./consoles.js";
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
@@ -61,16 +61,11 @@ $("#sound").onclick = () => {
 updateAudio(false);
 const title = (tag, text, sub) =>
   `<div class="intro"><span class="pixel">${tag}</span><h1>${text}</h1><p>${sub}</p></div>`;
-const featuredCount = 3;
+const featuredCount = featured.length;
 let archiveOpen = false;
 function floor() {
-  const archiveStories = stories.slice(featuredCount);
-  app.innerHTML = `<section class="floor featured"><h1 class="logo" aria-label="Arcade floor"><i></i>${logo()}<i></i></h1>
- <p class="tag">Play a game. Watch a story. Remix the source.</p>
- <div class="row">${stories.slice(0, featuredCount).map(cabinet).join("")}</div>
- <div class="hint"><kbd>←</kbd><kbd>→</kbd> Select cabinet <span></span><kbd>Enter</kbd> Open cabinet</div>
- <button class="more" aria-controls="archive"></button></section>
- <section class="archive" id="archive" aria-labelledby="archive-title"><h2 id="archive-title">The original five</h2><div class="row">${archiveStories.map(cabinet).join("")}</div></section>`;
+  app.innerHTML = landing();
+  unmount = activateFloor(app, mutedMotion, ping);
   const more = $(".more"),
     archive = $(".archive");
   function showArchive(open) {
@@ -78,8 +73,8 @@ function floor() {
     archive.hidden = !open;
     more.setAttribute("aria-expanded", String(open));
     more.textContent = open
-      ? "Hide extra cabinets ↑"
-      : archiveStories.length + " more cabinets ↓";
+      ? "Hide originals ↑"
+      : "Show all " + stories.length + " originals ↓";
     if (!open && selected >= featuredCount) selected = 0;
   }
   showArchive(archiveOpen);
@@ -88,11 +83,6 @@ function floor() {
     if (archiveOpen) more.scrollIntoView({ block: "start" });
     else more.scrollIntoView({ block: "end" });
   };
-  app.insertAdjacentHTML(
-    "beforeend",
-    `<div class="forge-link"><a href="enhanced/#round">Enhanced edition · Watch and play four new cuts →</a></div>
-     <div class="forge-link">Forge shorts · ${shortLinks} · <a href="#forge">Pip and the Last Light</a></div>`,
-  );
   if (played.size >= 3)
     app.insertAdjacentHTML(
       "beforeend",
@@ -125,12 +115,14 @@ function floor() {
     el.onmouseenter = el.onfocus = run;
     el.onmouseleave = el.onblur = stop;
     el.onclick = () => {
-      recent = el.hash;
+      recent = el.getAttribute("href");
       selected = i;
     };
   });
   if (recent) {
-    const returning = cards.find((card) => card.hash === recent);
+    const returning = cards.find(
+      (card) => card.getAttribute("href") === recent,
+    );
     returning?.focus();
     recent = null;
   }
@@ -146,7 +138,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && location.hash && !document.fullscreenElement)
     location.hash = "floor";
   const cards = all(".cab");
-  if (!cards.length) return;
+  if (!cards.length || e.target.closest(".reel-controls, .study")) return;
   if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
     e.preventDefault();
     const idx = cards.indexOf(document.activeElement);
@@ -162,7 +154,7 @@ document.addEventListener("keydown", (e) => {
     cards[selected].click();
 });
 const enhanced = (f, play = false) =>
-  ["round", "sky", "metro", "bloom"].includes(f.id)
+  featured.includes(f.id)
     ? `<a class="cta" href="enhanced/#${f.id}${play ? "/play" : ""}">Enhanced edition →</a><br>`
     : "";
 const download = (f) =>
@@ -544,9 +536,9 @@ My checks are self-reported. If I have a project, suggest one action per gap. Ne
   $("#save").onclick = () => saveText(out.value);
 }
 function credits() {
-  app.innerHTML = `<section class="page">${back}${title("Arcade", "Credits & licenses", "Eight original animated shorts by AnimSpec Arcade.")}
+  app.innerHTML = `<section class="page">${back}${title("Arcade", "Credits & licenses", "Eight original shorts and four enhanced editions by AnimSpec Arcade.")}
  <article><h2>Sound</h2>${stories.map((f) => "<p>" + f.title + " · " + music(f) + "</p>").join("")}<p>Tracks from incompetech.com were excerpted, faded, normalized and mixed with effects from the AnimSpec chip synthesizer.</p>
- <h2>Art & code</h2><p>The <a href="#forge">Pip timing study</a> includes the MIT-licensed runtime from Agent Sprite Forge by 0x0funky. <a href="${repo}/blob/main/studio/forge/FORGE-LICENSE.txt">Read the license ↗</a></p><p>Original pixel scenes, cabinet designs and source under <a href="${repo}/blob/main/LICENSE">Apache 2.0</a>. Animation kit and console rules from <a href="https://github.com/Animspec/animspec-skills">AnimSpec Skills</a>. Primitive examples from <a href="https://github.com/Animspec/animspec">AnimSpec</a>. Console names identify artistic references.</p>
+ <h2>Art & code</h2><p>The enhanced films use AnimSpec and the Forge plugin. The floor reel reuses their scenes without scoreboards. Original pose sheets and locations were created with OpenAI image generation and code. <a href="NOTICE.txt">Full credits</a> · <a href="enhanced/FORGE-LICENSE.txt">Forge license</a></p><p>The <a href="#forge">Pip timing study</a> includes the MIT-licensed runtime from Agent Sprite Forge by 0x0funky. <a href="${repo}/blob/main/studio/forge/FORGE-LICENSE.txt">Read the license ↗</a></p><p>Original pixel scenes, cabinet designs and source under <a href="${repo}/blob/main/LICENSE">Apache 2.0</a>. Animation kit and console rules from <a href="https://github.com/Animspec/animspec-skills">AnimSpec Skills</a>. Primitive examples from <a href="https://github.com/Animspec/animspec">AnimSpec</a>. Console names identify artistic references.</p>
  <p>Fonts under the SIL Open Font License · <a href="fonts/space-license.txt">Space Grotesk</a>, <a href="fonts/press-start-2p-license.txt">Press Start 2P</a> and <a href="fonts/silkscreen-license.txt">Silkscreen</a>.</p></article></section>`;
 }
 function route() {
@@ -599,7 +591,7 @@ function route() {
         ? "Arcade floor"
         : $("main h1").textContent.trim())) + " · AnimSpec Arcade";
   if (!document.activeElement?.matches(".cab")) window.scrollTo(0, 0);
-  if (!$(".floor")) app.focus({ preventScroll: true });
+  if (!$(".landing")) app.focus({ preventScroll: true });
 }
 window.addEventListener("hashchange", route);
 route();

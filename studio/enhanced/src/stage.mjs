@@ -19,7 +19,7 @@ import {
   lerp,
 } from "./pixels.mjs";
 import { roofs, mail, threat, duel } from "./state.mjs";
-export function scene(bg, fg, plate, a, t, cues, live = false) {
+export function scene(bg, fg, plate, a, t, cues, live = false, hud = true) {
   const b = pen(bg),
     g = pen(fg),
     cast = [],
@@ -170,6 +170,7 @@ export function scene(bg, fg, plate, a, t, cues, live = false) {
       g.star(194, 79, 6 + S(t * 5) * 2, I);
       wheel(194, 79, 18 + 4 * S(t * 6), t, F);
     }
+    if (!hud) return cast;
     g.panel(9, 7, 151, 26, M);
     g.panel(224, 7, 151, 26, A);
     g.txt("KAI", 16, 12, I);
@@ -328,6 +329,7 @@ export function scene(bg, fg, plate, a, t, cues, live = false) {
         for (let d of [-1, 1])
           b.oval(X(e.x) + d * (11 + dt * 51), Y(e.y) - 4, 6 - dt * 18, 2, I);
     }
+    if (!hud) return cast;
     g.panel(9, 9, 93, 23, A);
     g.txt(
       "MAIL  " + mail.filter((_, i) => (a.bag >> i) & 1).length + " / 3",
@@ -434,7 +436,7 @@ export function scene(bg, fg, plate, a, t, cues, live = false) {
             : 0;
       b.oval(x, y, 25, 5, "#0b081fba");
       actor("bot-" + id, x, y, anchor / 30, u.x > a.x);
-      if (x < W) {
+      if (hud && x < W) {
         bar(x - 12, y - 74, 24, u.hp / (u.i === 2 ? 4 : 3), u.wind ? F : M);
         if (u.wind) {
           g.glow(x, y - 86, 14, M);
@@ -467,6 +469,7 @@ export function scene(bg, fg, plate, a, t, cues, live = false) {
     }
     for (const e of a.events.slice(-3))
       if (e.name === "hit") blast(X(e.x), 136, t - e.n / 30, F, 29);
+    if (!hud) return cast;
     g.panel(9, 7, 132, 25, M);
     g.txt("NOVA", 17, 12, F);
     bar(16, 21, 118, a.hp / 8, M);
@@ -566,6 +569,7 @@ export function scene(bg, fg, plate, a, t, cues, live = false) {
       }
       g.glow(x, y - 57, 66, "#ffe16c", 0.22);
     }
+    if (!hud) return cast;
     g.panel(10, 7, 127, 25, A);
     g.txt("MIRA   " + a.hp + "/12", 17, 12, A);
     bar(17, 21, 112, a.hp / 12, A);
