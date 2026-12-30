@@ -1,6 +1,6 @@
 # AnimSpec Arcade
 
-> A guide to telling original stories through retro animation. Eight cabinets have films and source. Four include games and one includes a live visual mixer.
+> A guide to telling original stories through retro animation. The floor features four enhanced games with films, pose inspectors and links to their original lessons. Use Show all 8 originals for the classic cabinets. How it works compares the first jab in both versions of Final Round at nine matching poses. Arcade cinema offers two one-minute shorts.
 
 ## Story studies
 - [The Last Save](https://animspec.github.io/arcade/#save) — stop a clock in a fantasy RPG
